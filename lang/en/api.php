@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'invalid_credentials' => 'Invalid credentials or unauthorized account.',
+    'account_suspended' => 'This account has been suspended. Please contact an administrator.',
+    'logged_out' => 'Signed out and access token revoked successfully.',
+    'rate_limited' => 'Too many requests. Please wait a minute and try again.',
+    'invalid_phone' => 'Invalid phone number. Please provide a valid Egyptian phone number.',
+    'viewing_requested' => 'Your viewing request has been received. Our team will contact you to confirm.',
+    'inquiry_submitted' => 'Your callback request has been received. Our advisor will reach out soon.',
+    'owner_submission_created' => 'Property submission received and queued for review.',
+    'owner_request_created' => 'Owner change request submitted successfully.',
+    'owner_request_not_matched' => 'Unable to match the provided owner phone with the property code.',
+    'owner_request_not_found' => 'No owner request was found for this tracking code.',
+    'viewing_blocked' => 'Viewing is currently unavailable for this property due to availability or tenancy rules.',
+    'viewing_scheduled' => 'Viewing scheduled successfully.',
+    'viewing_updated' => 'Viewing status updated successfully.',
+    'viewing_rescheduled' => 'Viewing rescheduled successfully.',
+    'inquiry_updated' => 'Inquiry status updated successfully.',
+    'interaction_logged' => 'Customer interaction logged successfully.',
+    'notification_marked_read' => 'Notification marked as read.',
+    'validation_error' => 'Please review the submitted input and try again.',
+    'owner_portal_unauthenticated' => 'Owner portal session is invalid or expired. Please sign in again.',
+    'device_token_registered' => 'Push notification device token registered successfully.',
+];
