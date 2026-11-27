@@ -57,3 +57,17 @@ php artisan filament:cache-components
 3. **After First Boot:**
    - On first boot with `SEED_DEMO_ON_BOOT=true`, migrations and initial seed run automatically if `locations` is empty.
    - Once you create real admin accounts and listings, set `SEED_DEMO_ON_BOOT=false` in Render Environment Variables.
+
+## 7. Free Card-Free Deployment (Hugging Face Spaces + Supabase)
+1. **Create a Space (No Credit Card):**
+   - Open `https://huggingface.co/new-space`, name it `dara-real-estate`, select **Docker** SDK (`Blank`), visibility **Public** (free CPU: 2 vCPU / 16 GB RAM).
+   - `README.md` already declares `sdk: docker` and `app_port: 7860`, matching `Dockerfile`.
+2. **Add Space Secrets & Variables (`Settings -> Variables and secrets`):**
+   - Put secrets (`APP_KEY`, `DB_PASSWORD`, `PHONE_HMAC_KEY`) in **Repository secrets**, and non-secret config (`APP_NAME`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, `DB_CONNECTION=pgsql`, `DB_HOST`, `DB_PORT=5432`, `DB_DATABASE=postgres`, `DB_USERNAME`, `DB_SSLMODE=require`, `SESSION_DRIVER=database`, `SESSION_SECURE_COOKIE=true`, `CACHE_STORE=database`, `QUEUE_CONNECTION=database`, `BROKERAGE_VERIFICATION_INTERVAL_DAYS=1`, `SEED_DEMO_ON_BOOT=true`) in **Variables**.
+   - Use Supabase **Session Pooler** (IPv4, port `5432`, `postgres.<project-ref>`).
+3. **Push to Space:**
+   ```bash
+   git remote add hf https://huggingface.co/spaces/<your-hf-username>/dara-real-estate
+   git push hf master:main
+   ```
+   Your live app will be available at `https://<your-hf-username>-dara-real-estate.hf.space`.

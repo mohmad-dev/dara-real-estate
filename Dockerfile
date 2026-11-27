@@ -55,9 +55,12 @@ RUN composer dump-autoload --optimize --no-dev \
 COPY docker/render-entrypoint.sh /usr/local/bin/render-entrypoint.sh
 RUN sed -i 's/\r$//' /usr/local/bin/render-entrypoint.sh \
     && chmod +x /usr/local/bin/render-entrypoint.sh \
-    && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
-    && chown -R www-data:www-data storage bootstrap/cache
+    && sed -ri 's/^Listen 80$/Listen 7860/' /etc/apache2/ports.conf \
+    && sed -ri 's/<VirtualHost \*:80>/<VirtualHost *:7860>/' /etc/apache2/sites-available/000-default.conf \
+    && mkdir -p /var/run/apache2 /var/lock/apache2 /var/log/apache2 storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache public/storage \
+    && chmod -R a+rwX storage bootstrap/cache /var/run/apache2 /var/lock/apache2 /var/log/apache2 /etc/apache2/ports.conf /etc/apache2/sites-available/000-default.conf
 
-EXPOSE 10000
+ENV PORT=7860
+EXPOSE 7860
 
 ENTRYPOINT ["/usr/local/bin/render-entrypoint.sh"]

@@ -1,18 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PORT="${PORT:-10000}"
+PORT="${PORT:-7860}"
 
-# Bind Apache to Render's dynamic $PORT
-sed -ri "s/^Listen [0-9]+/Listen ${PORT}/" /etc/apache2/ports.conf
-sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/" /etc/apache2/sites-available/000-default.conf
+# Rebind Apache only when platform injects a custom $PORT (e.g. Render)
+if [ "${PORT}" != "7860" ]; then
+    sed -ri "s/^Listen [0-9]+/Listen ${PORT}/" /etc/apache2/ports.conf 2>/dev/null || true
+    sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/" /etc/apache2/sites-available/000-default.conf 2>/dev/null || true
+fi
 
-# Ensure writable Laravel directories
+# Ensure writable Laravel directories (non-fatal for non-root UID 1000 on Hugging Face)
 mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
-chown -R www-data:www-data storage bootstrap/cache
+chown -R www-data:www-data storage bootstrap/cache 2>/dev/null || true
 
 # Symlink public storage
-php artisan storage:link --force || true
+php artisan storage:link --force 2>/dev/null || true
 
 # Run pending database migrations safely
 php artisan migrate --force
