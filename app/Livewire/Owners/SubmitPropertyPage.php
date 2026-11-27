@@ -10,6 +10,7 @@ use App\Domains\Properties\Enums\OfferType;
 use App\Domains\Properties\Enums\PropertyCategory;
 use App\Domains\Properties\Enums\RentPeriod;
 use App\Domains\Properties\Models\Location;
+use App\Support\ArabicNormalizer;
 use App\Support\PublicFormRateLimiter;
 use Illuminate\Contracts\View\View;
 use Illuminate\Validation\Rule;
@@ -83,6 +84,12 @@ class SubmitPropertyPage extends Component
 
     public function submit(SubmitPublicOwnerPropertyAction $action): void
     {
+        $this->areaSqm = str_replace([',', '٬', ' '], '', ArabicNormalizer::digitsToAscii($this->areaSqm));
+        $this->askingPrice = str_replace([',', '٬', ' '], '', ArabicNormalizer::digitsToAscii($this->askingPrice));
+        $this->cashPrice = str_replace([',', '٬', ' '], '', ArabicNormalizer::digitsToAscii($this->cashPrice));
+        $this->ownerPhone = ArabicNormalizer::digitsToAscii($this->ownerPhone);
+        $this->ownerSecondaryPhone = ArabicNormalizer::digitsToAscii($this->ownerSecondaryPhone);
+
         if (! PublicFormRateLimiter::attempt(
             'owner_submit',
             request()->ip(),

@@ -8,15 +8,15 @@
     --font-sans: 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
     --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
-    --color-canvas: #f7f5f0;
-    --color-recess: #efece5;
+    --color-canvas: #faf6ee;
+    --color-recess: #f2ece0;
     --color-obsidian: #0e1111;
     --color-slate-ink: #171c1b;
-    --color-hairline: #e4dfd5;
-    --color-emerald-arch: #0d4a3e;
-    --color-emerald-arch-dark: #09362d;
-    --color-brass: #a67c46;
-    --color-brass-dark: #8a622f;
+    --color-hairline: #e5dec9;
+    --color-emerald-arch: #142e26;
+    --color-emerald-arch-dark: #0d201a;
+    --color-brass: #bd9151;
+    --color-brass-dark: #9b7338;
 }
 
 @layer base {

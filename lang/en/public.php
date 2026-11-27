@@ -41,6 +41,8 @@ return [
         'rent' => 'For Rent',
         'installment' => 'Installments',
         'favorites' => 'Favorites & Compare',
+        'map' => '3D Map',
+        'download_app' => 'Download App',
         'owner_portal' => 'Registered Owners Portal',
         'submit_property' => 'List Your Property',
         'contact' => 'Contact Us',
@@ -73,7 +75,7 @@ return [
         'hero_title' => 'Find Your Next Property in Beni Suef with Full Clarity',
         'hero_title_line_1' => 'Verified Properties in Beni Suef',
         'hero_title_line_2' => 'Real Prices and Confirmed Availability',
-        'hero_subtitle' => 'Browse sale, rental, and installment listings verified every 30 days with complete pricing and payment clarity before every viewing.',
+        'hero_subtitle' => 'Browse sale, rental, and installment listings verified every 24 hours with complete pricing and payment clarity before every viewing.',
         'hero_primary_cta' => 'Browse Verified Listings Now',
         'hero_featured_label' => 'Featured Available Unit',
         'hero_verified_badge' => 'Availability Verified',
@@ -86,7 +88,7 @@ return [
             'published_units' => 'Verified Published Units',
             'covered_areas' => 'Beni Suef Districts Covered',
             'installment_plans' => 'Active Installment Plans',
-            'verification_cycle' => 'Availability rechecked every 30 days',
+            'verification_cycle' => 'Availability rechecked every 24 hours',
         ],
         'tabs' => [
             'all' => 'Latest Listings',
@@ -116,7 +118,7 @@ return [
             ],
             'solution_title' => 'How we verify every listing before you visit',
             'solutions' => [
-                'Scheduled 30 day availability checks and reservation locks.',
+                'Scheduled 24-hour availability checks and reservation locks.',
                 'Explicit cash price, installment table, and tenancy disclosure upfront.',
                 'Encrypted phone storage with role scoped advisor access.',
             ],
@@ -127,7 +129,7 @@ return [
             'title' => 'Verified details that protect your time',
             'items' => [
                 'verified' => [
-                    'title' => '30 Day Availability Verification',
+                    'title' => '24-Hour Availability Verification',
                     'body' => 'Every unit availability is regularly confirmed so you never visit an unavailable unit.',
                 ],
                 'transparent' => [
@@ -175,7 +177,7 @@ return [
                 ],
                 [
                     'q' => 'How do I know a unit is still available?',
-                    'a' => 'Units undergo 30 day availability checks and active reservations automatically disable viewing forms.',
+                    'a' => 'Units undergo 24-hour availability checks and active reservations automatically disable viewing forms.',
                 ],
                 [
                     'q' => 'How are installment plans displayed?',
@@ -216,7 +218,7 @@ return [
         'trust_title' => 'Our Verification & Transparency Standards',
         'trust_points' => [
             'verified' => [
-                'title' => '30 Day Availability Verification',
+                'title' => '24-Hour Availability Verification',
                 'body' => 'Every unit availability is regularly confirmed so you never waste time on unavailable listings.',
             ],
             'transparent' => [
@@ -411,5 +413,54 @@ return [
         'not_found_body' => 'This listing may have been closed or moved. Return to the home page or browse currently available properties.',
         'back_home' => 'Back to Home',
         'browse_properties' => 'Browse Properties',
+        'listing_not_found' => 'Property not found or no longer available.',
+    ],
+
+    'map' => [
+        'title' => 'Beni Suef 3D Real Estate Map',
+        'subtitle' => 'Explore verified listings across Beni Suef and New Beni Suef in interactive 3D.',
+        'reset_view' => 'Reset View',
+        'open_property' => 'Open Listing',
+        'mini_badge' => '3D Property Location',
+        'open_full_map' => 'Open Full 3D Map',
+        'property_badge' => 'units',
+        'orbit_pause' => 'Pause Cinematic Orbit',
+        'orbit_play' => 'Resume Cinematic Orbit',
+        'filters' => [
+            'all' => 'All',
+            'all_districts' => 'All Beni Suef',
+        ],
+        'styles' => [
+            'dark' => 'Dark 3D',
+            'day' => 'Ivory 3D',
+            'satellite' => 'Satellite',
+        ],
+    ],
+
+    'concierge' => [
+        'eyebrow' => '2-Step Smart Concierge',
+        'title' => 'Tell us your goal and jump straight to the right path',
+        'step_1_buy' => 'Buy a Property',
+        'step_1_buy_sub' => 'Verified cash & installment units',
+        'step_1_rent' => 'Rent a Property',
+        'step_1_rent_sub' => 'Ready residential & commercial',
+        'step_1_sell' => 'List My Property',
+        'step_1_sell_sub' => 'Submit unit or track owner portal',
+        'step_1_map' => '3D Map Explorer',
+        'step_1_map_sub' => 'Fly over Beni Suef districts',
+        'step_2_title' => 'Pick preferred district & payment mode',
+        'all_areas' => 'All Areas',
+        'cash_mode' => 'Cash',
+        'installment_mode' => 'Installments',
+        'show_results' => 'Show Matching Listings',
+        'back' => 'Back',
+    ],
+
+    'app_download' => [
+        'eyebrow' => 'Dara Android App',
+        'title' => 'Explore the 3D Map & Owner Portal from Your Phone',
+        'subtitle' => 'Official Android build connected directly to the live platform for instant search and viewing booking.',
+        'cta' => 'Download Dara App (APK)',
+        'unavailable' => 'The Android APK bundle is not available on this server yet.',
     ],
 ];

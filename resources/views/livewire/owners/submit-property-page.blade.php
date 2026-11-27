@@ -252,8 +252,9 @@
                 </h2>
                 <div>
                     <label for="photos" class="block text-sm font-semibold text-stone-800">{{ __('owners.public.submit.photos_label') }}</label>
-                    <input id="photos" type="file" multiple accept="image/jpeg,image/png,image/webp" wire:model="photos" class="mt-2 block w-full text-sm text-stone-700 file:me-4 file:min-h-[44px] file:rounded-xl file:border-0 file:bg-amber-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-amber-900 hover:file:bg-amber-100">
+                    <input id="photos" type="file" multiple accept="image/jpeg,image/png,image/webp" wire:model="photos" class="mt-2 block w-full text-sm text-stone-700 file:me-4 file:min-h-[44px] file:rounded-xl file:border-0 file:bg-[#F2ECE0] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[#142E26] hover:file:bg-[#E5DEC9]">
                     <p class="mt-1.5 text-xs text-stone-500">{{ __('owners.public.submit.photos_help') }}</p>
+                    <p wire:loading wire:target="photos" class="mt-1.5 text-xs font-semibold text-[#142E26]">{{ __('public.common.loading') }}</p>
                     @error('photos') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
                     @error('photos.*') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
                 </div>
@@ -266,23 +267,33 @@
                 </h2>
                 <div class="space-y-3">
                     <label class="flex items-start gap-3 text-sm text-stone-800">
-                        <input type="checkbox" wire:model="ownerConsentGranted" class="mt-1 h-4 w-4 rounded border-stone-300 text-amber-800 focus:ring-amber-700">
+                        <input type="checkbox" wire:model="ownerConsentGranted" class="mt-1 h-4 w-4 rounded border-stone-300 text-[#142E26] focus:ring-[#142E26]">
                         <span>{{ __('owners.public.submit.owner_consent') }}</span>
                     </label>
                     @error('ownerConsentGranted') <p class="text-xs text-rose-600">{{ $message }}</p> @enderror
 
                     <label class="flex items-start gap-3 text-sm text-stone-700">
-                        <input type="checkbox" wire:model="marketingConsentGranted" class="mt-1 h-4 w-4 rounded border-stone-300 text-amber-800 focus:ring-amber-700">
+                        <input type="checkbox" wire:model="marketingConsentGranted" class="mt-1 h-4 w-4 rounded border-stone-300 text-[#142E26] focus:ring-[#142E26]">
                         <span>{{ __('owners.public.submit.marketing_consent') }}</span>
                     </label>
                 </div>
             </section>
 
+            @if ($errors->any())
+                <div class="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-800">
+                    <ul class="list-disc space-y-1 ps-5">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             <div class="flex justify-end">
                 <button
                     type="submit"
                     wire:loading.attr="disabled"
-                    class="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-amber-800 px-8 py-3 text-base font-bold text-white shadow-sm hover:bg-amber-900 disabled:opacity-60 transition"
+                    class="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#142E26] px-8 py-3 text-base font-bold text-white shadow-sm hover:bg-[#0D201A] disabled:opacity-60 transition"
                 >
                     {{ __('owners.public.submit.submit_button') }}
                 </button>

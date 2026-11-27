@@ -59,6 +59,8 @@ final class UpdatePropertyAction
                 'finishing_status' => $data->finishingStatus,
                 'address_details_ar' => $data->addressDetailsAr,
                 'address_normalized' => $addressNormalized,
+                'latitude' => $data->latitude,
+                'longitude' => $data->longitude,
                 'title_ar' => $data->titleAr,
                 'description_ar' => $data->descriptionAr,
                 'features' => $data->features,

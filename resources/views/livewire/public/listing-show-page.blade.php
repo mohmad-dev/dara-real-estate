@@ -257,6 +257,30 @@
                 </dl>
             </section>
 
+            {{-- Embedded 3D Location Map Card --}}
+            <section class="rounded-3xl border border-[#E5DEC9] bg-white p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <p class="caption-3 text-[#9B7338]">{{ $property->location->name_ar }}</p>
+                        <h2 class="heading-6 text-[#0E1111]">{{ __('public.map.mini_badge') }}</h2>
+                    </div>
+                    <a
+                        href="{{ route('public.map', ['focus' => $property->code]) }}"
+                        class="inline-flex min-h-10 items-center rounded-xl border border-[#E5DEC9] bg-[#FAF6EE] px-3.5 py-1.5 caption-2 font-semibold text-[#142E26] hover:border-[#BD9151] transition"
+                    >
+                        {{ __('public.map.open_full_map') }}
+                    </a>
+                </div>
+                <div class="overflow-hidden rounded-2xl border border-[#E5DEC9] bg-[#0E1111]">
+                    <iframe
+                        src="{{ route('public.map', ['embed' => 1, 'mini' => 1, 'focus' => $property->code]) }}"
+                        title="{{ __('public.map.mini_badge') }}"
+                        loading="lazy"
+                        class="h-64 w-full border-0"
+                    ></iframe>
+                </div>
+            </section>
+
             @if (filled($property->description_ar))
                 <section class="rounded-3xl border border-[#E4DFD5] bg-white p-6 space-y-3">
                     <h2 class="heading-6 text-[#0E1111]">{{ __('public.detail.description_title') }}</h2>
@@ -470,7 +494,7 @@
                 href="{{ $whatsappUrl }}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#0D4A3E] px-4 py-2 button-sm text-white"
+                class="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#142E26] px-4 py-2 button-sm text-white hover:bg-[#0D201A] transition"
             >
                 <x-public.icon name="whatsapp-logo" class="h-5 w-5" />
                 <span>{{ __('public.detail.whatsapp_cta') }}</span>

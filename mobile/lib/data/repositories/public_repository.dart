@@ -12,6 +12,16 @@ class PublicRepository {
 
   final ApiClient _client;
 
+  static String normalizeDigits(String input) {
+    const arabic = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    const persian = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    var out = input;
+    for (var i = 0; i < 10; i++) {
+      out = out.replaceAll(arabic[i], '$i').replaceAll(persian[i], '$i');
+    }
+    return out.replaceAll(',', '').replaceAll('٬', '').trim();
+  }
+
   Future<BootstrapData> fetchBootstrap() async {
     final json = await _client.getMap('/bootstrap');
     return BootstrapData.fromJson(json);
@@ -167,30 +177,33 @@ class PublicRepository {
       );
     }
 
-    final formData = FormData.fromMap({
-      'owner_name': ownerName,
-      'owner_phone': ownerPhone,
-      if (ownerSecondaryPhone != null && ownerSecondaryPhone.isNotEmpty)
-        'owner_secondary_phone': ownerSecondaryPhone,
-      'owner_type': ownerType,
-      'location_id': locationId,
-      'category': category,
-      'finishing_status': finishingStatus,
-      'area_sqm': areaSqm,
-      'title_ar': titleAr,
-      if (descriptionAr != null && descriptionAr.isNotEmpty)
-        'description_ar': descriptionAr,
-      'offer_type': offerType,
-      'asking_price': askingPrice,
-      if (offerType == 'rent' && rentPeriod != null && rentPeriod.isNotEmpty)
-        'rent_period': rentPeriod,
-      'accepts_cash': '1',
-      'accepts_installments': acceptsInstallments ? '1' : '0',
-      'is_negotiable': isNegotiable ? '1' : '0',
-      'owner_consent_granted': ownerConsentGranted ? '1' : '0',
-      'marketing_consent_granted': marketingConsentGranted ? '1' : '0',
-      if (photoFiles.isNotEmpty) 'photos': photoFiles,
-    });
+    final formData = FormData.fromMap(
+      {
+        'owner_name': ownerName.trim(),
+        'owner_phone': normalizeDigits(ownerPhone),
+        if (ownerSecondaryPhone != null && ownerSecondaryPhone.trim().isNotEmpty)
+          'owner_secondary_phone': normalizeDigits(ownerSecondaryPhone),
+        'owner_type': ownerType,
+        'location_id': locationId,
+        'category': category,
+        'finishing_status': finishingStatus,
+        'area_sqm': normalizeDigits(areaSqm),
+        'title_ar': titleAr.trim(),
+        if (descriptionAr != null && descriptionAr.trim().isNotEmpty)
+          'description_ar': descriptionAr.trim(),
+        'offer_type': offerType,
+        'asking_price': normalizeDigits(askingPrice),
+        if (offerType == 'rent' && rentPeriod != null && rentPeriod.isNotEmpty)
+          'rent_period': rentPeriod,
+        'accepts_cash': '1',
+        'accepts_installments': acceptsInstallments ? '1' : '0',
+        'is_negotiable': isNegotiable ? '1' : '0',
+        'owner_consent_granted': ownerConsentGranted ? '1' : '0',
+        'marketing_consent_granted': marketingConsentGranted ? '1' : '0',
+        if (photoFiles.isNotEmpty) 'photos[]': photoFiles,
+      },
+      ListFormat.multiCompatible,
+    );
 
     final json = await _client.postMap('/owner-submissions', data: formData);
     return OwnerSubmissionResult.fromJson(json);

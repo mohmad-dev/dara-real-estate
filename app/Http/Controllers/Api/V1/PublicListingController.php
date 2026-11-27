@@ -132,8 +132,12 @@ class PublicListingController extends Controller
             $query->orderBy('id');
         }
 
-        /** @var Listing $listing */
-        $listing = $query->firstOrFail();
+        $listing = $query->first();
+        if ($listing === null) {
+            return response()->json([
+                'message' => __('public.errors.listing_not_found'),
+            ], 404);
+        }
         $property = $listing->property;
 
         $similarBaseQuery = Listing::query()
@@ -197,8 +201,12 @@ class PublicListingController extends Controller
             $query->orderBy('id');
         }
 
-        /** @var Listing $listing */
-        $listing = $query->firstOrFail();
+        $listing = $query->first();
+        if ($listing === null) {
+            return response()->json([
+                'message' => __('public.errors.listing_not_found'),
+            ], 404);
+        }
 
         $channelValue = is_string($validated['preferred_contact_channel'] ?? null)
             ? $validated['preferred_contact_channel']

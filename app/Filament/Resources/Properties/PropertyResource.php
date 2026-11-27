@@ -39,6 +39,7 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Callout;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
@@ -174,6 +175,20 @@ class PropertyResource extends Resource
                         ->numeric(),
                     Textarea::make('address_details_ar')
                         ->label(__('properties.properties.fields.address_details_ar'))
+                        ->columnSpanFull(),
+                    TextInput::make('latitude')
+                        ->label(__('properties.properties.fields.latitude'))
+                        ->numeric()
+                        ->minValue(28.0)
+                        ->maxValue(30.0)
+                        ->step('any'),
+                    TextInput::make('longitude')
+                        ->label(__('properties.properties.fields.longitude'))
+                        ->numeric()
+                        ->minValue(30.0)
+                        ->maxValue(32.0)
+                        ->step('any'),
+                    View::make('filament.forms.components.property-location-picker')
                         ->columnSpanFull(),
                     Textarea::make('description_ar')
                         ->label(__('properties.properties.fields.description_ar'))

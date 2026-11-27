@@ -313,6 +313,7 @@ class _SubmitPropertyTabState extends ConsumerState<_SubmitPropertyTab> {
 
   @override
   Widget build(BuildContext context) {
+    final bootstrapAsync = ref.watch(bootstrapProvider);
     final locations = widget.bootstrap?.locations ?? const [];
     _locationId ??= locations.firstOrNull?.id;
 
@@ -390,37 +391,78 @@ class _SubmitPropertyTabState extends ConsumerState<_SubmitPropertyTab> {
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
             initialValue: _ownerType,
+            isExpanded: true,
             decoration: const InputDecoration(labelText: AppStrings.ownerTypeLabel),
             items: (widget.bootstrap?.options.ownerTypes ??
                     const {'individual': 'مالك فردي', 'company': 'شركة'})
                 .entries
-                .map((e) => DropdownMenuItem(value: e.key, child: Text(e.value)))
+                .map((e) => DropdownMenuItem(
+                      value: e.key,
+                      child: Text(
+                        e.value,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ))
                 .toList(),
             onChanged: (v) => setState(() => _ownerType = v ?? 'individual'),
           ),
           const SizedBox(height: 12),
-          DropdownButtonFormField<int>(
-            initialValue: _locationId,
-            decoration: const InputDecoration(labelText: AppStrings.filterLocation),
-            items: locations
-                .map((l) => DropdownMenuItem(value: l.id, child: Text(l.nameAr)))
-                .toList(),
-            onChanged: (v) => setState(() => _locationId = v),
-          ),
+          if (locations.isEmpty)
+            Card(
+              color: AppTokens.recess,
+              child: ListTile(
+                title: const Text('تعذر تحميل المناطق من الخادم'),
+                trailing: TextButton.icon(
+                  onPressed: () => ref.invalidate(bootstrapProvider),
+                  icon: const Icon(Icons.refresh_rounded, size: 18),
+                  label: const Text(AppStrings.retry),
+                ),
+              ),
+            )
+          else
+            DropdownButtonFormField<int>(
+              initialValue: _locationId,
+              isExpanded: true,
+              decoration: const InputDecoration(labelText: AppStrings.filterLocation),
+              items: locations
+                  .map((l) => DropdownMenuItem(
+                        value: l.id,
+                        child: Text(
+                          l.nameAr,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ))
+                  .toList(),
+              onChanged: (v) => setState(() => _locationId = v),
+            ),
+          if (bootstrapAsync.isLoading)
+            const Padding(
+              padding: EdgeInsets.only(top: 6),
+              child: LinearProgressIndicator(color: AppTokens.emerald),
+            ),
           const SizedBox(height: 12),
           Row(
             children: [
               Expanded(
                 child: DropdownButtonFormField<String>(
                   initialValue: _category,
+                  isExpanded: true,
                   decoration: const InputDecoration(
                     labelText: AppStrings.categoryLabel,
                   ),
                   items: (widget.bootstrap?.options.categories ??
                           const {'apartment': 'شقة', 'villa': 'فيلا'})
                       .entries
-                      .map((e) =>
-                          DropdownMenuItem(value: e.key, child: Text(e.value)))
+                      .map((e) => DropdownMenuItem(
+                            value: e.key,
+                            child: Text(
+                              e.value,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ))
                       .toList(),
                   onChanged: (v) => setState(() => _category = v ?? 'apartment'),
                 ),
@@ -429,14 +471,21 @@ class _SubmitPropertyTabState extends ConsumerState<_SubmitPropertyTab> {
               Expanded(
                 child: DropdownButtonFormField<String>(
                   initialValue: _finishing,
+                  isExpanded: true,
                   decoration: const InputDecoration(
                     labelText: AppStrings.finishingLabel,
                   ),
                   items: (widget.bootstrap?.options.finishingStatuses ??
                           const {'super_lux': 'سوبر لوكس'})
                       .entries
-                      .map((e) =>
-                          DropdownMenuItem(value: e.key, child: Text(e.value)))
+                      .map((e) => DropdownMenuItem(
+                            value: e.key,
+                            child: Text(
+                              e.value,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ))
                       .toList(),
                   onChanged: (v) => setState(() => _finishing = v ?? 'super_lux'),
                 ),
@@ -466,12 +515,27 @@ class _SubmitPropertyTabState extends ConsumerState<_SubmitPropertyTab> {
               Expanded(
                 child: DropdownButtonFormField<String>(
                   initialValue: _offerType,
+                  isExpanded: true,
                   decoration: const InputDecoration(
                     labelText: AppStrings.offerTypeLabel,
                   ),
                   items: const [
-                    DropdownMenuItem(value: 'sale', child: Text('بيع')),
-                    DropdownMenuItem(value: 'rent', child: Text('إيجار')),
+                    DropdownMenuItem(
+                      value: 'sale',
+                      child: Text(
+                        'بيع',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    DropdownMenuItem(
+                      value: 'rent',
+                      child: Text(
+                        'إيجار',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
                   ],
                   onChanged: (v) => setState(() => _offerType = v ?? 'sale'),
                 ),
@@ -490,10 +554,25 @@ class _SubmitPropertyTabState extends ConsumerState<_SubmitPropertyTab> {
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
               initialValue: _rentPeriod,
+              isExpanded: true,
               decoration: const InputDecoration(labelText: AppStrings.rentPeriodLabel),
               items: const [
-                DropdownMenuItem(value: 'monthly', child: Text('شهري')),
-                DropdownMenuItem(value: 'yearly', child: Text('سنوي')),
+                DropdownMenuItem(
+                  value: 'monthly',
+                  child: Text(
+                    'شهري',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                DropdownMenuItem(
+                  value: 'yearly',
+                  child: Text(
+                    'سنوي',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ],
               onChanged: (v) => setState(() => _rentPeriod = v ?? 'monthly'),
             ),
@@ -663,11 +742,19 @@ class _SubmitChangeRequestTabState extends ConsumerState<_SubmitChangeRequestTab
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
             initialValue: _requestType,
+            isExpanded: true,
             decoration: const InputDecoration(
               labelText: AppStrings.changeRequestTypeLabel,
             ),
             items: types.entries
-                .map((e) => DropdownMenuItem(value: e.key, child: Text(e.value)))
+                .map((e) => DropdownMenuItem(
+                      value: e.key,
+                      child: Text(
+                        e.value,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ))
                 .toList(),
             onChanged: (v) => setState(() => _requestType = v ?? 'price_change'),
           ),
@@ -935,12 +1022,19 @@ class _OwnerDashboardTabState extends ConsumerState<_OwnerDashboardTab> {
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   initialValue: requestType,
+                  isExpanded: true,
                   decoration: const InputDecoration(
                     labelText: AppStrings.changeRequestTypeLabel,
                   ),
                   items: types.entries
-                      .map((e) =>
-                          DropdownMenuItem(value: e.key, child: Text(e.value)))
+                      .map((e) => DropdownMenuItem(
+                            value: e.key,
+                            child: Text(
+                              e.value,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ))
                       .toList(),
                   onChanged: (v) =>
                       setSheetState(() => requestType = v ?? 'price_change'),

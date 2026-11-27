@@ -20,10 +20,11 @@
     ]);
 @endphp
 
-<article class="group flex flex-col overflow-hidden rounded-2xl border border-[#E4DFD5] bg-white transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#A67C46]/60 hover:shadow-lg">
+<article class="group flex flex-col overflow-hidden rounded-2xl border border-[#E4DFD5] bg-white transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#BD9151]/60 hover:shadow-lg">
     <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#EFECE5]">
         <a
             href="{{ $detailUrl }}"
+            wire:navigate.hover
             class="block h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4A3E]"
         >
             @if ($coverUrl !== null)
@@ -56,7 +57,7 @@
                         {{ __('public.card.rented_disclosed_badge') }}
                     </span>
                 @elseif ($listing->accepts_installments)
-                    <span class="rounded-lg bg-[#0D4A3E] px-2.5 py-1 caption-3 text-white">
+                    <span class="rounded-lg bg-[#142E26] px-2.5 py-1 caption-3 text-white">
                         {{ __('public.card.installment_badge') }}
                     </span>
                 @endif
@@ -99,6 +100,7 @@
         <h3 class="title-3 font-semibold text-[#0E1111] line-clamp-2">
             <a
                 href="{{ $detailUrl }}"
+                wire:navigate.hover
                 class="transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#0D4A3E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4A3E] rounded"
             >
                 {{ $property->title_ar }}
@@ -107,10 +109,10 @@
 
         <div class="space-y-1">
             <div class="flex flex-wrap items-baseline gap-2">
-                <span class="heading-6 font-mono text-[#0D4A3E]" dir="ltr">
+                <span class="heading-6 font-mono text-[#142E26]" dir="ltr">
                     {{ number_format($askingPrice) }}
                 </span>
-                <span class="caption-3 text-[#0D4A3E]">{{ __('public.card.egp') }}</span>
+                <span class="caption-3 text-[#142E26]">{{ __('public.card.egp') }}</span>
                 @if ($listing->rent_period !== null)
                     <span class="caption-4 text-stone-500">/ {{ $listing->rent_period->label() }}</span>
                 @endif
@@ -154,7 +156,8 @@
         <div class="mt-auto flex items-center gap-2 pt-2">
             <a
                 href="{{ $detailUrl }}"
-                class="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-[#0D4A3E] px-3 py-2 button-sm text-white transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#09362D] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4A3E] focus-visible:ring-offset-2"
+                wire:navigate.hover
+                class="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-[#142E26] px-3 py-2 button-sm text-white transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#0D201A] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#142E26] focus-visible:ring-offset-2"
             >
                 {{ __('public.card.view_details') }}
             </a>
@@ -162,8 +165,8 @@
             <button
                 type="button"
                 @click="toggleCompare({{ $listing->id }})"
-                :class="hasCompare({{ $listing->id }}) ? 'border-[#0D4A3E] bg-[#0D4A3E]/10 text-[#0D4A3E]' : 'border-[#E4DFD5] bg-white text-stone-700 hover:bg-[#EFECE5]'"
-                class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-3 button-xsm transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4A3E]"
+                :class="hasCompare({{ $listing->id }}) ? 'border-[#142E26] bg-[#142E26]/10 text-[#142E26]' : 'border-[#E4DFD5] bg-white text-stone-700 hover:bg-[#EFECE5]'"
+                class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-3 button-xsm transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#142E26]"
             >
                 <x-public.icon name="scales" class="h-4 w-4" />
                 <span x-text="hasCompare({{ $listing->id }}) ? '{{ __('public.card.compare_added') }}' : '{{ __('public.card.compare_add') }}'">{{ __('public.card.compare_add') }}</span>

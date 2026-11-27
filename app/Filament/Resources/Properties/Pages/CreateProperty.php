@@ -50,6 +50,8 @@ class CreateProperty extends CreateRecord
                 currentMonthlyRent: isset($data['current_monthly_rent']) ? (string) $data['current_monthly_rent'] : null,
                 tenantVacatesOnSale: isset($data['tenant_vacates_on_sale']) ? (bool) $data['tenant_vacates_on_sale'] : null,
                 leaseTermsSummary: isset($data['lease_terms_summary']) ? (string) $data['lease_terms_summary'] : null,
+                latitude: isset($data['latitude']) && $data['latitude'] !== '' ? (string) $data['latitude'] : null,
+                longitude: isset($data['longitude']) && $data['longitude'] !== '' ? (string) $data['longitude'] : null,
             ),
             $actor,
         );

@@ -1,11 +1,12 @@
 class AppStrings {
   const AppStrings._();
 
-  static const String appTitle = 'منصة السمسرة العقارية';
-  static const String appSubtitle = 'بني سويف وبني سويف الجديدة';
+  static const String appTitle = 'دارا';
+  static const String appSubtitle = 'عقارك .. أقرب إليك';
 
   // Navigation Tabs
   static const String navHome = 'الرئيسية';
+  static const String navMap = 'الخريطة 3D';
   static const String navCatalog = 'العقارات';
   static const String navFavorites = 'المحفوظة';
   static const String navOwners = 'الملاك';
@@ -27,29 +28,29 @@ class AppStrings {
   static const String bathsSuffix = 'حمام';
 
   // Home
-  static const String heroEyebrow = 'وساطة عقارية موثقة في بني سويف';
-  static const String heroTitle = 'عقارات بني سويف الموثقة بأسعار حقيقية وتوافر مؤكد';
+  static const String heroEyebrow = 'مستشارك العقاري الموثوق في بني سويف';
+  static const String heroTitle = 'اختر بيتك أو استثمارك في بني سويف وأنت مطمئن';
   static const String heroSubtitle =
-      'وحدات للبيع والإيجار والتقسيط يتم التحقق من توافرها كل ٣٠ يوماً مع إفصاح كامل قبل المعاينة.';
-  static const String searchPlaceholder = 'ابحث بالمنطقة، نوع العقار، أو الكود (BS-000001)';
+      'شقق وفيلات ومحلات للبيع والإيجار والتقسيط، نراجع توافرها كل ٢٤ ساعة ونوضح كل التفاصيل قبل المعاينة.';
+  static const String searchPlaceholder = 'ابحث باسم الحي أو نوع العقار أو الكود (BS-000001)';
   static const String searchButton = 'بحث';
-  static const String statsPublished = 'وحدة موثقة';
+  static const String statsPublished = 'وحدة متاحة الآن';
   static const String statsInstallments = 'متاح بالتقسيط';
   static const String statsDistricts = 'منطقة مغطاة';
-  static const String districtsEyebrow = 'النطاق الجغرافي في بني سويف';
+  static const String districtsEyebrow = 'أحياء بني سويف';
   static const String districtsTitle = 'تصفح أبرز الأحياء والمجتمعات';
   static const String districtsUnits = 'وحدة متاحة';
   static const String districtsStartingFrom = 'تبدأ من';
-  static const String latestShowcaseTitle = 'أحدث العروض العقارية الموثقة';
-  static const String viewAll = 'استكشاف الكل';
+  static const String latestShowcaseTitle = 'أحدث الوحدات المتاحة اليوم';
+  static const String viewAll = 'شاهد الكل';
   static const String tabAll = 'الكل';
   static const String tabSale = 'للبيع';
   static const String tabInstallment = 'بالتقسيط';
   static const String tabRent = 'للإيجار';
-  static const String ownerBannerTitle = 'هل تملك عقاراً في بني سويف وتريد طرحه؟';
+  static const String ownerBannerTitle = 'عندك شقة أو محل في بني سويف وعايز تبيعه أو تأجره؟';
   static const String ownerBannerBody =
-      'أرسل بيانات عقارك والصور من جوالك وسيقوم فريقنا بالتحقق والتسويق الاحترافي.';
-  static const String ownerBannerCta = 'طرح عقارك الآن';
+      'ابعتلنا بيانات وحدتك وصورها من تليفونك في دقيقة، وفريقنا هيتابع معاك خطوة بخطوة.';
+  static const String ownerBannerCta = 'اعرض عقارك الآن';
 
   // Calculator
   static const String calcEyebrow = 'محاكي التمويل والتقسيط';
@@ -218,4 +219,26 @@ class AppStrings {
   static const String rescheduleButton = 'إعادة جدولة';
   static const String upcomingOnlyLabel = 'القادمة فقط';
   static const String closedReasonLabel = 'سبب الإغلاق';
+
+  // 3D Map, Smart Concierge & Property Location Map
+  static const String mapScreenTitle = 'خريطة بني سويف 3D';
+  static const String openMapCta = 'تجوّل على الخريطة 3D';
+  static const String openFullMapCta = 'افتح الخريطة الكاملة 3D';
+  static const String propertyMapTitle = 'موقع العقار على الخريطة 3D';
+  static const String guideTriggerLabel = 'دليل دارا السريع';
+  static const String onboardingTitle = 'أهلاً بك في دارا';
+  static const String onboardingSubtitle = 'قل لنا ماذا تبحث عنه لنوصلك لما يناسبك في ثوانٍ';
+  static const String onboardingBuy = 'أشتري شقة أو فيلا';
+  static const String onboardingBuySub = 'وحدات كاش أو بالتقسيط المريح';
+  static const String onboardingRent = 'أبحث عن إيجار';
+  static const String onboardingRentSub = 'شقق ومحلات جاهزة للسكن والعمل';
+  static const String onboardingSell = 'أعرض عقاري';
+  static const String onboardingSellSub = 'سجّل وحدتك أو تابع حالة طلبك';
+  static const String onboardingMap = 'أتجول على الخريطة 3D';
+  static const String onboardingMapSub = 'جولة ثلاثية الأبعاد في أحياء بني سويف';
+  static const String onboardingSkip = 'تخطي';
+  static const String onboardingStep2Title = 'اختر منطقتك وطريقة السداد';
+  static const String onboardingShowUnits = 'اعرض الوحدات المناسبة';
+  static const String mapLoadError =
+      'تعذر تحميل الخريطة الآن. تأكد من الاتصال ثم أعد المحاولة.';
 }

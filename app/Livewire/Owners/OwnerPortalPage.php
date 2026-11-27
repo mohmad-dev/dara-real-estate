@@ -18,7 +18,7 @@ use InvalidArgumentException;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
-#[Layout('layouts.app')]
+#[Layout('layouts::app')]
 class OwnerPortalPage extends Component
 {
     private const SESSION_KEY = 'owner_portal_token';

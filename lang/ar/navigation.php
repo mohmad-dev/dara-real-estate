@@ -1,7 +1,8 @@
 <?php
 
 return [
-    'brand_name' => 'منصة السمسرة العقارية',
+    'brand_name' => 'دارا',
+    'tagline' => 'عقارك .. أقرب إليك',
     'groups' => [
         'administration' => 'الإدارة',
         'inventory' => 'المخزون العقاري',

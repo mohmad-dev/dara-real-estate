@@ -85,6 +85,12 @@ class ListingSummaryResource extends JsonResource
                 'floor_number' => $property->floor_number,
                 'total_floors' => $property->total_floors,
                 'last_verified_at' => $property->last_verified_at?->toIso8601String(),
+                'latitude' => ($property->latitude ?? $property->location->latitude) !== null
+                    ? (float) ($property->latitude ?? $property->location->latitude)
+                    : null,
+                'longitude' => ($property->longitude ?? $property->location->longitude) !== null
+                    ? (float) ($property->longitude ?? $property->location->longitude)
+                    : null,
                 'location' => LocationResource::make($property->location)->resolve($request),
                 'project' => $property->project !== null ? [
                     'id' => $property->project->id,

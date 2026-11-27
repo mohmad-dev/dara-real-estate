@@ -37,7 +37,7 @@ return [
         'body' => 'القناة: :channel — الموعد: :due_at — الملخص: :summary',
     ],
     'verification_due' => [
-        'subject' => 'تذكير تحقق دوري (٣٠ يوماً): :property',
+        'subject' => 'تذكير تحقق دوري (٢٤ ساعة): :property',
         'title' => 'مطلوب تأكيد توافر العقار :property',
         'body' => 'العقار (:title) بحالة (:availability) وتجاوز موعد التحقق الدوري (:due_at). يبقى الإعلان منشوراً ولا يتم إخفاؤه تلقائياً حتى يتم التحقق.',
         'no_due_date' => 'لم يُسجَّل تحقق سابق',

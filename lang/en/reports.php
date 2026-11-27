@@ -44,7 +44,7 @@ return [
         'available_properties' => 'Available Properties',
         'reserved_properties' => 'Reserved Properties',
         'pending_verification_properties' => 'Pending Verification',
-        'verification_due_properties' => 'Verification Due (>30 Days)',
+        'verification_due_properties' => 'Verification Due (>24 Hours)',
         'published_listings' => 'Published Listings',
         'pending_owner_requests' => 'Pending Owner Requests',
         'open_inquiries' => 'Open Inquiries',

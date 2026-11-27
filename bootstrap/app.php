@@ -16,6 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');
         $middleware->prependToPriorityList(AuthenticatesRequests::class, EnsureUserIsActive::class);
         $middleware->web(append: [SecurityHeadersMiddleware::class]);
         $middleware->api(append: [SecurityHeadersMiddleware::class]);

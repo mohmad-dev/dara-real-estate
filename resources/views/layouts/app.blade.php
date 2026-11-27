@@ -12,10 +12,13 @@
         <link rel="canonical" href="{{ $canonicalUrl }}">
         <meta property="og:url" content="{{ $canonicalUrl }}">
     @endif
-    @if (isset($ogImage) && filled($ogImage))
-        <meta property="og:image" content="{{ $ogImage }}">
-    @endif
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230D4A3E'/%3E%3Cpath d='M9 30V14.5L17 9.5V30M20 30V7L31 13V30' stroke='%23ffffff' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M6.5 30H33.5' stroke='%23A67C46' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+    @php
+        $resolvedOgImage = (isset($ogImage) && filled($ogImage))
+            ? $ogImage
+            : asset('images/editorial/hero-nile-architecture.jpg');
+    @endphp
+    <meta property="og:image" content="{{ $resolvedOgImage }}">
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     @if (isset($jsonLd))
         <script type="application/ld+json">{!! $jsonLd !!}</script>
     @endif
@@ -76,8 +79,9 @@
         }
     }"
     @scroll.window="scrolled = window.scrollY > 40"
+    x-on:livewire:navigated.window="scrolled = window.scrollY > 40; mobileNavOpen = false"
     @keydown.escape.window="mobileNavOpen = false"
-    class="min-h-screen bg-[#F7F5F0] text-[#0E1111] antialiased flex flex-col selection:bg-[#0D4A3E] selection:text-white"
+    class="min-h-screen bg-[#FAF6EE] text-[#0E1111] antialiased flex flex-col selection:bg-[#142E26] selection:text-white"
 >
     <a
         href="#main-content"
@@ -96,39 +100,46 @@
         >
             <a
                 href="{{ route('public.home') }}"
-                class="flex items-center gap-3 rounded-xl px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4A3E]"
+                wire:navigate.hover
+                class="flex items-center gap-3 rounded-xl px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#142E26]"
             >
-                <span
-                    @if ($transparentHeroHeader)
-                        :class="scrolled ? 'text-[#0D4A3E]' : 'text-white'"
-                    @endif
-                    class="{{ $transparentHeroHeader ? '' : 'text-[#0D4A3E]' }} transition duration-300"
-                >
-                    <x-public.brand-mark class="h-10 w-10" />
-                </span>
-                <span class="title-3 font-semibold tracking-tight">{{ __('navigation.brand_name') }}</span>
+                @if ($transparentHeroHeader)
+                    <span x-show="!scrolled" class="inline-flex items-center">
+                        <x-public.brand-mark variant="mark" tone="light" class="h-10 sm:h-11 w-auto" />
+                    </span>
+                    <span x-show="scrolled" x-cloak class="inline-flex items-center">
+                        <x-public.brand-mark variant="mark" tone="dark" class="h-10 sm:h-11 w-auto" />
+                    </span>
+                @else
+                    <x-public.brand-mark variant="mark" tone="dark" class="h-10 sm:h-11 w-auto" />
+                @endif
+                <span class="caption-3 opacity-80 hidden sm:inline border-s border-current/20 ps-3">{{ __('navigation.tagline') }}</span>
             </a>
 
             <nav aria-label="{{ __('public.nav.menu_toggle') }}" class="hidden lg:flex items-center gap-1">
                 @php
                     $navLinks = [
-                        ['route' => 'public.home', 'label' => __('public.nav.home')],
                         ['route' => 'public.sale', 'label' => __('public.nav.sale')],
                         ['route' => 'public.installment', 'label' => __('public.nav.installment')],
                         ['route' => 'public.rent', 'label' => __('public.nav.rent')],
+                        ['route' => 'public.map', 'label' => __('public.nav.map')],
                     ];
                 @endphp
                 @foreach ($navLinks as $item)
-                    @php $active = request()->routeIs($item['route']); @endphp
+                    @php
+                        $active = request()->routeIs($item['route']);
+                        $isLivewireNav = $item['route'] !== 'public.map';
+                    @endphp
                     <a
                         href="{{ route($item['route']) }}"
+                        @if ($isLivewireNav) wire:navigate.hover @endif
                         @if ($active) aria-current="page" @endif
                         @if ($transparentHeroHeader && $active)
                             :class="scrolled ? 'bg-[#0E1111] text-white' : 'bg-white text-[#0E1111]'"
                         @elseif ($transparentHeroHeader)
                             :class="scrolled ? 'text-stone-700 hover:bg-[#EFECE5]' : 'text-stone-100 hover:bg-white/15'"
                         @endif
-                        class="inline-flex min-h-11 items-center rounded-xl px-3.5 py-2 button-sm transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4A3E] {{ $transparentHeroHeader ? '' : ($active ? 'bg-[#0E1111] text-white' : 'text-stone-700 hover:bg-[#EFECE5]') }}"
+                        class="inline-flex min-h-11 items-center rounded-xl px-3.5 py-2 button-sm transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#142E26] {{ $transparentHeroHeader ? '' : ($active ? 'bg-[#0E1111] text-white' : 'text-stone-700 hover:bg-[#EFECE5]') }}"
                     >
                         {{ $item['label'] }}
                     </a>
@@ -136,35 +147,41 @@
 
                 <a
                     href="{{ route('public.favorites') }}"
+                    wire:navigate.hover
+                    aria-label="{{ __('public.nav.favorites') }}"
+                    title="{{ __('public.nav.favorites') }}"
                     @if (request()->routeIs('public.favorites')) aria-current="page" @endif
                     @if ($transparentHeroHeader)
                         :class="scrolled ? 'text-stone-700 hover:bg-[#EFECE5]' : 'text-stone-100 hover:bg-white/15'"
                     @endif
-                    class="inline-flex min-h-11 items-center gap-2 rounded-xl px-3.5 py-2 button-sm transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4A3E] {{ $transparentHeroHeader ? '' : (request()->routeIs('public.favorites') ? 'bg-[#0E1111] text-white' : 'text-stone-700 hover:bg-[#EFECE5]') }}"
+                    class="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl px-2.5 py-2 button-sm transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#142E26] {{ $transparentHeroHeader ? '' : (request()->routeIs('public.favorites') ? 'bg-[#0E1111] text-white' : 'text-stone-700 hover:bg-[#EFECE5]') }}"
                 >
-                    <span>{{ __('public.nav.favorites') }}</span>
+                    <x-public.icon name="heart" class="h-5 w-5" />
                     <span
                         x-show="favorites.length > 0"
+                        x-cloak
                         x-text="favorites.length"
-                        class="inline-flex min-w-5 items-center justify-center rounded-full bg-[#A67C46] px-1.5 py-0.5 caption-3 text-white"
+                        class="ms-1 inline-flex min-w-5 items-center justify-center rounded-full bg-[#BD9151] px-1.5 py-0.5 caption-3 text-[#0E1111] font-bold"
                     ></span>
                 </a>
 
                 <a
                     href="{{ route('owners.submit') }}"
+                    wire:navigate.hover
                     @if (request()->routeIs('owners.submit')) aria-current="page" @endif
                     @if ($transparentHeroHeader)
-                        :class="scrolled ? 'border-[#E4DFD5] bg-[#F7F5F0] text-[#0E1111] hover:border-[#0D4A3E]' : 'border-white/30 bg-white/10 text-white hover:bg-white/20'"
+                        :class="scrolled ? 'border-[#E4DFD5] bg-[#F7F5F0] text-[#0E1111] hover:border-[#142E26]' : 'border-white/30 bg-white/10 text-white hover:bg-white/20'"
                     @endif
-                    class="inline-flex min-h-11 items-center rounded-xl border px-3.5 py-2 button-sm transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4A3E] {{ $transparentHeroHeader ? '' : 'border-[#E4DFD5] bg-[#F7F5F0] text-[#0E1111] hover:border-[#0D4A3E]' }}"
+                    class="inline-flex min-h-11 items-center rounded-xl border px-3.5 py-2 button-sm transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#142E26] {{ $transparentHeroHeader ? '' : 'border-[#E4DFD5] bg-[#F7F5F0] text-[#0E1111] hover:border-[#142E26]' }}"
                 >
                     {{ __('public.nav.submit_property') }}
                 </a>
 
                 <a
                     href="{{ route('public.contact') }}"
+                    wire:navigate.hover
                     @if (request()->routeIs('public.contact')) aria-current="page" @endif
-                    class="inline-flex min-h-11 items-center rounded-xl bg-[#0D4A3E] px-4 py-2 button-sm text-white transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#09362D] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4A3E]"
+                    class="inline-flex min-h-11 items-center rounded-xl bg-[#142E26] px-4 py-2 button-sm text-white transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#0D201A] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#142E26]"
                 >
                     {{ __('public.nav.contact') }}
                 </a>
@@ -217,8 +234,11 @@
                 ['route' => 'public.sale', 'label' => __('public.nav.sale')],
                 ['route' => 'public.installment', 'label' => __('public.nav.installment')],
                 ['route' => 'public.rent', 'label' => __('public.nav.rent')],
+                ['route' => 'public.map', 'label' => __('public.nav.map')],
                 ['route' => 'public.favorites', 'label' => __('public.nav.favorites')],
+                ['route' => 'owners.portal', 'label' => __('public.nav.owner_portal')],
                 ['route' => 'owners.submit', 'label' => __('public.nav.submit_property')],
+                ['route' => 'public.download-app', 'label' => __('public.nav.download_app')],
                 ['route' => 'public.contact', 'label' => __('public.nav.contact')],
             ];
         @endphp
@@ -228,9 +248,11 @@
                 @php
                     $delayMs = min($idx * 60, 360);
                     $active = request()->routeIs($item['route']);
+                    $isLivewireNav = !in_array($item['route'], ['public.map', 'public.download-app'], true);
                 @endphp
                 <a
                     href="{{ route($item['route']) }}"
+                    @if ($isLivewireNav) wire:navigate.hover @endif
                     @click="mobileNavOpen = false"
                     @if ($active) aria-current="page" @endif
                     :class="mobileNavOpen ? 'is-open' : ''"
@@ -272,7 +294,8 @@
                 </div>
                 <a
                     href="{{ route('public.favorites') }}"
-                    class="inline-flex min-h-10 items-center rounded-xl bg-[#0D4A3E] px-4 py-1.5 button-xsm text-white hover:bg-[#09362D] transition"
+                    wire:navigate.hover
+                    class="inline-flex min-h-10 items-center rounded-xl bg-[#142E26] px-4 py-1.5 button-xsm text-white hover:bg-[#0D201A] transition"
                 >
                     {{ __('public.compare_dock.compare_now') }}
                 </a>
@@ -292,9 +315,8 @@
         <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
             <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
                 <div class="space-y-4">
-                    <a href="{{ route('public.home') }}" class="inline-flex items-center gap-3 text-white">
-                        <x-public.brand-mark class="h-10 w-10 text-white" />
-                        <span class="title-3 font-semibold">{{ __('navigation.brand_name') }}</span>
+                    <a href="{{ route('public.home') }}" class="inline-flex items-center text-white">
+                        <x-public.brand-mark variant="full" tone="light" class="h-16 w-auto" />
                     </a>
                     <p class="caption-2 leading-relaxed text-stone-400">{{ __('owners.public.common.footer_note') }}</p>
                 </div>
@@ -302,21 +324,21 @@
                 <div class="space-y-2">
                     <p class="title-4 text-white">{{ __('public.nav.buyers_group') }}</p>
                     <ul class="space-y-1 caption-2 text-stone-400">
-                        <li><a href="{{ route('public.sale') }}" class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.sale') }}</a></li>
-                        <li><a href="{{ route('public.installment') }}" class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.installment') }}</a></li>
-                        <li><a href="{{ route('public.rent') }}" class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.rent') }}</a></li>
-                        <li><a href="{{ route('public.favorites') }}" class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.favorites') }}</a></li>
+                        <li><a href="{{ route('public.sale') }}" wire:navigate.hover class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.sale') }}</a></li>
+                        <li><a href="{{ route('public.installment') }}" wire:navigate.hover class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.installment') }}</a></li>
+                        <li><a href="{{ route('public.rent') }}" wire:navigate.hover class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.rent') }}</a></li>
+                        <li><a href="{{ route('public.favorites') }}" wire:navigate.hover class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.favorites') }}</a></li>
                     </ul>
                 </div>
 
                 <div class="space-y-2">
                     <p class="title-4 text-white">{{ __('public.nav.owners_group') }}</p>
                     <ul class="space-y-1 caption-2 text-stone-400">
-                        <li><a href="{{ route('owners.portal') }}" class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.owner_portal') }}</a></li>
-                        <li><a href="{{ route('owners.submit') }}" class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.submit_property') }}</a></li>
-                        <li><a href="{{ route('owners.request') }}" class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.owner_request') }}</a></li>
-                        <li><a href="{{ route('owners.track') }}" class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.track_request') }}</a></li>
-                        <li><a href="{{ route('public.contact') }}" class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.contact') }}</a></li>
+                        <li><a href="{{ route('owners.portal') }}" wire:navigate.hover class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.owner_portal') }}</a></li>
+                        <li><a href="{{ route('owners.submit') }}" wire:navigate.hover class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.submit_property') }}</a></li>
+                        <li><a href="{{ route('owners.request') }}" wire:navigate.hover class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.owner_request') }}</a></li>
+                        <li><a href="{{ route('owners.track') }}" wire:navigate.hover class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.track_request') }}</a></li>
+                        <li><a href="{{ route('public.contact') }}" wire:navigate.hover class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.contact') }}</a></li>
                     </ul>
                 </div>
 
@@ -327,6 +349,9 @@
                         <li><a href="{{ route('public.terms') }}" class="inline-flex min-h-11 items-center hover:text-white transition duration-300">{{ __('public.nav.terms') }}</a></li>
                     </ul>
                 </div>
+            </div>
+            <div class="mt-10 border-t border-white/10 pt-5 text-center caption-4 text-stone-500">
+                {{ __('public.nav.map_attribution') }}
             </div>
         </div>
     </footer>

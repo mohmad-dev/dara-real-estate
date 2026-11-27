@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\DownloadAppController;
 use App\Http\Controllers\PrivatePropertyMediaController;
 use App\Http\Controllers\PublicLegalController;
+use App\Http\Controllers\PublicMapController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Livewire\Owners\OwnerPortalPage;
 use App\Livewire\Owners\SubmitChangeRequestPage;
@@ -16,6 +19,9 @@ use Filament\Http\Middleware\Authenticate;
 use Illuminate\Support\Facades\Route;
 
 Route::livewire('/', HomePage::class)->name('public.home');
+Route::get('/map', PublicMapController::class)->name('public.map');
+Route::get('/sitemap.xml', SitemapController::class)->name('public.sitemap');
+Route::get('/download/app', DownloadAppController::class)->name('public.download-app');
 Route::livewire('/sale', CatalogPage::class)->defaults('section', 'sale')->name('public.sale');
 Route::livewire('/rent', CatalogPage::class)->defaults('section', 'rent')->name('public.rent');
 Route::livewire('/installment', CatalogPage::class)->defaults('section', 'installment')->name('public.installment');

@@ -7,7 +7,9 @@ use App\Domains\Properties\Enums\FinishingStatus;
 use App\Domains\Properties\Enums\OfferType;
 use App\Domains\Properties\Enums\PropertyCategory;
 use App\Domains\Properties\Enums\RentPeriod;
+use App\Support\ArabicNormalizer;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\Rule;
 
 class SubmitOwnerPropertyApiRequest extends FormRequest
@@ -15,6 +17,50 @@ class SubmitOwnerPropertyApiRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $normalizeNumeric = static function (mixed $value): mixed {
+            if (! is_string($value) && ! is_numeric($value)) {
+                return $value;
+            }
+
+            return str_replace([',', '٬', ' '], '', ArabicNormalizer::digitsToAscii((string) $value));
+        };
+
+        $merge = [];
+        foreach (['area_sqm', 'asking_price', 'cash_price', 'rooms_count', 'bathrooms_count', 'floor_number', 'total_floors'] as $field) {
+            if ($this->has($field) && filled($this->input($field))) {
+                $merge[$field] = $normalizeNumeric($this->input($field));
+            }
+        }
+
+        foreach (['owner_phone', 'owner_secondary_phone'] as $phoneField) {
+            if ($this->has($phoneField) && filled($this->input($phoneField))) {
+                $merge[$phoneField] = ArabicNormalizer::digitsToAscii((string) $this->input($phoneField));
+            }
+        }
+
+        if ($merge !== []) {
+            $this->merge($merge);
+        }
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function validationData(): array
+    {
+        /** @var array<string, mixed> $data */
+        $data = parent::validationData();
+
+        $photos = $this->file('photos');
+        if ($photos instanceof UploadedFile) {
+            $data['photos'] = [$photos];
+        }
+
+        return $data;
     }
 
     /**

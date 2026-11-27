@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +13,7 @@ import '../../core/widgets/listing_card.dart';
 import '../../data/models/bootstrap_models.dart';
 import '../../data/models/listing_models.dart';
 import '../../state/app_providers.dart';
+import '../onboarding/onboarding_sheet.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -26,10 +28,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   late Future<List<ListingSummary>> _showcaseFuture;
 
+  bool _onboardingChecked = false;
+
   @override
   void initState() {
     super.initState();
     _showcaseFuture = _loadShowcase(_selectedTab);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowOnboarding());
+  }
+
+  Future<void> _maybeShowOnboarding() async {
+    if (_onboardingChecked || !mounted) return;
+    _onboardingChecked = true;
+    final prefs = ref.read(sharedPreferencesProvider);
+    if (prefs.getBool('dara_onboarding_v1_done') == true) return;
+    final locs = ref.read(bootstrapProvider).asData?.value.locations ?? const [];
+    await showConciergeOnboardingSheet(context, ref, locations: locs);
   }
 
   @override
@@ -93,7 +107,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 children: [
                   Row(
                     children: [
-                      const BrandMark(size: 38),
+                      const BrandMark(size: 46),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Column(
@@ -117,6 +131,35 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   ?.copyWith(color: Colors.white60),
                             ),
                           ],
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: AppStrings.guideTriggerLabel,
+                        onPressed: () {
+                          HapticFeedback.selectionClick();
+                          final locs =
+                              bootstrapAsync.asData?.value.locations ?? const [];
+                          showConciergeOnboardingSheet(context, ref, locations: locs);
+                        },
+                        icon: const Icon(
+                          Icons.tune_rounded,
+                          color: AppTokens.brass,
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: AppStrings.navFavorites,
+                        onPressed: () {
+                          HapticFeedback.selectionClick();
+                          context.push('/favorites');
+                        },
+                        icon: Badge(
+                          isLabelVisible: saved.favoriteCodes.isNotEmpty,
+                          label: Text('${saved.favoriteCodes.length}'),
+                          backgroundColor: AppTokens.brass,
+                          child: const Icon(
+                            Icons.favorite_border_rounded,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                     ],
@@ -184,30 +227,105 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   ),
 
-                  // Live DB Stats Strip
+                  // Unified Dara Architectural Metrics Strip + 3D Map Entry
                   bootstrapAsync.when(
                     data: (data) => Padding(
                       padding: const EdgeInsets.only(top: 16),
-                      child: Row(
+                      child: Column(
                         children: [
-                          Expanded(
-                            child: _StatTile(
-                              value: '${data.stats.publishedListingsCount}',
-                              label: AppStrings.statsPublished,
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 12,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF141A18),
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                color: AppTokens.brass.withValues(alpha: 0.35),
+                              ),
+                            ),
+                            child: IntrinsicHeight(
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: _MetricColumn(
+                                      icon: Icons.verified_outlined,
+                                      value: '${data.stats.publishedListingsCount}',
+                                      label: AppStrings.statsPublished,
+                                    ),
+                                  ),
+                                  VerticalDivider(
+                                    width: 1,
+                                    thickness: 1,
+                                    color: AppTokens.brass.withValues(alpha: 0.25),
+                                  ),
+                                  Expanded(
+                                    child: _MetricColumn(
+                                      icon: Icons.payments_outlined,
+                                      value: '${data.stats.installmentListingsCount}',
+                                      label: AppStrings.statsInstallments,
+                                    ),
+                                  ),
+                                  VerticalDivider(
+                                    width: 1,
+                                    thickness: 1,
+                                    color: AppTokens.brass.withValues(alpha: 0.25),
+                                  ),
+                                  Expanded(
+                                    child: _MetricColumn(
+                                      icon: Icons.location_city_outlined,
+                                      value: '${data.stats.districtsCount}',
+                                      label: AppStrings.statsDistricts,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: _StatTile(
-                              value: '${data.stats.installmentListingsCount}',
-                              label: AppStrings.statsInstallments,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: _StatTile(
-                              value: '${data.stats.districtsCount}',
-                              label: AppStrings.statsDistricts,
+                          const SizedBox(height: 10),
+                          InkWell(
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              context.go('/map');
+                            },
+                            borderRadius: BorderRadius.circular(14),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 11,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppTokens.emerald,
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: AppTokens.brass.withValues(alpha: 0.55),
+                                ),
+                              ),
+                              child: const Row(
+                                children: [
+                                  Icon(
+                                    Icons.view_in_ar_rounded,
+                                    color: AppTokens.brass,
+                                    size: 20,
+                                  ),
+                                  SizedBox(width: 10),
+                                  Expanded(
+                                    child: Text(
+                                      AppStrings.openMapCta,
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                  ),
+                                  Icon(
+                                    Icons.chevron_left_rounded,
+                                    color: AppTokens.brass,
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ],
@@ -455,40 +573,49 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 }
 
-class _StatTile extends StatelessWidget {
-  const _StatTile({required this.value, required this.label});
+class _MetricColumn extends StatelessWidget {
+  const _MetricColumn({
+    required this.icon,
+    required this.value,
+    required this.label,
+  });
 
+  final IconData icon;
   final String value;
   final String label;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-      decoration: BoxDecoration(
-        color: AppTokens.slate,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white12),
-      ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 6),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            value,
-            style: AppTokens.monoStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-              color: AppTokens.brass,
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 15, color: AppTokens.brass),
+              const SizedBox(width: 5),
+              Text(
+                value,
+                style: AppTokens.monoStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 3),
           Text(
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Colors.white70,
+                  color: AppTokens.brass,
                   fontSize: 11,
+                  fontWeight: FontWeight.w500,
                 ),
           ),
         ],

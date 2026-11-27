@@ -15,6 +15,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $name_ar
  * @property string $name_normalized
  * @property string $slug
+ * @property ?string $latitude
+ * @property ?string $longitude
+ * @property ?string $map_zoom
  * @property bool $is_active
  */
 class Location extends Model
@@ -25,6 +28,9 @@ class Location extends Model
         'name_ar',
         'name_normalized',
         'slug',
+        'latitude',
+        'longitude',
+        'map_zoom',
         'is_active',
     ];
 
@@ -35,6 +41,9 @@ class Location extends Model
     {
         return [
             'type' => LocationType::class,
+            'latitude' => 'decimal:7',
+            'longitude' => 'decimal:7',
+            'map_zoom' => 'decimal:2',
             'is_active' => 'boolean',
         ];
     }

@@ -37,7 +37,7 @@ return [
         'body' => 'Channel: :channel — Due at: :due_at — Summary: :summary',
     ],
     'verification_due' => [
-        'subject' => '30-Day Availability Verification Due: :property',
+        'subject' => '24-Hour Availability Verification Due: :property',
         'title' => 'Availability verification due for :property',
         'body' => 'Property (:title) is (:availability) and overdue for periodic verification (:due_at). Listings remain published and are never auto-hidden.',
         'no_due_date' => 'No prior verification recorded',

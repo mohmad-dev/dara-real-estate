@@ -1,0 +1,17 @@
+.git
+.github
+node_modules
+vendor
+mobile
+tests
+storage/*.key
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+.env
+.env.*
+!.env.example
+public/hot
+public/storage
+*.log

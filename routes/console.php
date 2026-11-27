@@ -34,7 +34,7 @@ Artisan::command('brokerage:send-verification-reminders', function (): int {
     $this->info("Verification reminders sent: {$count}");
 
     return 0;
-})->purpose('Send 30-day availability verification reminders without auto-hiding listings');
+})->purpose('Send 24-hour availability verification reminders without auto-hiding listings');
 
 Artisan::command('brokerage:sync-demo-photos', function (): int {
     /** @var ?User $manager */
@@ -96,7 +96,7 @@ Schedule::command('brokerage:send-follow-up-reminders')
     ->withoutOverlapping();
 
 Schedule::command('brokerage:send-verification-reminders')
-    ->dailyAt('09:00')
+    ->hourly()
     ->withoutOverlapping();
 
 Schedule::command('backup:clean')

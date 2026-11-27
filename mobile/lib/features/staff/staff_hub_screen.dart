@@ -88,7 +88,7 @@ class _StaffLoginViewState extends ConsumerState<StaffLoginView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const BrandMark(size: 40),
+                const BrandMark(size: 56, fullLockup: true),
                 const SizedBox(height: 14),
                 Text(
                   AppStrings.staffLoginTitle,

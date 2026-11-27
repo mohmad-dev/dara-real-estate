@@ -44,7 +44,7 @@ return [
         'available_properties' => 'عقارات متاحة',
         'reserved_properties' => 'عقارات محجوزة',
         'pending_verification_properties' => 'بانتظار التحقق',
-        'verification_due_properties' => 'تحتاج تحقق (تجاوزت ٣٠ يوماً)',
+        'verification_due_properties' => 'تحتاج تحقق (تجاوزت ٢٤ ساعة)',
         'published_listings' => 'إعلانات منشورة',
         'pending_owner_requests' => 'طلبات ملاك معلقة',
         'open_inquiries' => 'استفسارات مفتوحة',

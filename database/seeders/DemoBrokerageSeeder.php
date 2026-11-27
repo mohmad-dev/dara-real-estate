@@ -153,7 +153,7 @@ class DemoBrokerageSeeder extends Seeder
             'prop-zohour-apt.jpg',
             'prop-interior-suite.jpg',
             'prop-investment-apt.jpg',
-        ]);
+        ], ['29.0718500', '31.0914500']);
         $list1 = $this->publishListing($manager, $prop1, new SaveListingData(OfferType::Sale, '1850000.00', acceptsCash: true, isNegotiable: true));
 
         // 2. Sale Installment Villa (New Beni Suef)
@@ -175,7 +175,7 @@ class DemoBrokerageSeeder extends Seeder
             'prop-nile-gardens-villa.jpg',
             'prop-newbs-compound.jpg',
             'prop-interior-suite.jpg',
-        ]);
+        ], ['29.0419000', '31.1589000']);
         $list2 = $this->publishListing($manager, $prop2, new SaveListingData(OfferType::Sale, '4600000.00', acceptsCash: true, cashPrice: '4150000.00', acceptsInstallments: true));
         app(SaveInstallmentPlanAction::class)->execute($list2, new SaveInstallmentPlanData('خطة 4 سنوات ربع سنوية', '4600000.00', '1150000.00', 16, '215625.00', InstallmentFrequency::Quarterly, 'شركة الواحة للتطوير', isPrimary: true, deliveryDate: '2027-06-01'), $manager);
         app(SaveInstallmentPlanAction::class)->execute($list2, new SaveInstallmentPlanData('خطة 5 سنوات شهرية', '4900000.00', '980000.00', 60, '65333.33', InstallmentFrequency::Monthly, 'شركة الواحة للتطوير', isPrimary: false, deliveryDate: '2027-06-01'), $manager);
@@ -196,7 +196,7 @@ class DemoBrokerageSeeder extends Seeder
             ownerId: $owner2->id,
             projectId: $project1->id,
             assignedAgentId: $agent1->id,
-        ), [45, 95, 130], ['prop-newbs-compound.jpg', 'prop-interior-suite.jpg']);
+        ), [45, 95, 130], ['prop-newbs-compound.jpg', 'prop-interior-suite.jpg'], ['29.0454000', '31.1532000']);
         $list3 = $this->publishListing($manager, $prop3, new SaveListingData(OfferType::Sale, '1680000.00', acceptsCash: false, acceptsInstallments: true));
         app(SaveInstallmentPlanAction::class)->execute($list3, new SaveInstallmentPlanData('خطة 3 سنوات شهرية', '1680000.00', '420000.00', 36, '35000.00', InstallmentFrequency::Monthly, 'شركة الواحة للتطوير', isPrimary: true), $manager);
 
@@ -215,7 +215,7 @@ class DemoBrokerageSeeder extends Seeder
             totalFloors: 11,
             ownerId: $owner3->id,
             assignedAgentId: $agent1->id,
-        ), [30, 120, 165], ['prop-corniche-furnished.jpg', 'prop-interior-suite.jpg']);
+        ), [30, 120, 165], ['prop-corniche-furnished.jpg', 'prop-interior-suite.jpg'], ['29.0652000', '31.1039000']);
         $this->publishListing($manager, $prop4, new SaveListingData(OfferType::Rent, '11500.00', rentPeriod: RentPeriod::Monthly, isNegotiable: true));
 
         // 5. Rent Commercial Shop (Moqbel)
@@ -231,7 +231,7 @@ class DemoBrokerageSeeder extends Seeder
             totalFloors: 6,
             externalBrokerId: $broker->id,
             assignedAgentId: $agent2->id,
-        ), [115, 85, 65], ['prop-moqbel-shop.jpg']);
+        ), [115, 85, 65], ['prop-moqbel-shop.jpg'], ['29.0684500', '31.0978500']);
         $this->publishListing($manager, $prop5, new SaveListingData(OfferType::Rent, '18000.00', rentPeriod: RentPeriod::Monthly));
 
         // 6. Reserved Sale Duplex (shows "محجوز" badge and disabled viewing form)
@@ -249,7 +249,7 @@ class DemoBrokerageSeeder extends Seeder
             totalFloors: 8,
             ownerId: $owner1->id,
             assignedAgentId: $agent1->id,
-        ), [145, 70, 85], ['prop-zohour-duplex.jpg', 'prop-interior-suite.jpg']);
+        ), [145, 70, 85], ['prop-zohour-duplex.jpg', 'prop-interior-suite.jpg'], ['29.0734000', '31.0942000']);
         $this->publishListing($manager, $prop6, new SaveListingData(OfferType::Sale, '2950000.00', acceptsCash: true));
 
         // 7. Rented-for-sale Apartment with active tenancy disclosure
@@ -271,7 +271,7 @@ class DemoBrokerageSeeder extends Seeder
             leaseEndDate: '2027-08-31',
             currentMonthlyRent: '8500.00',
             tenantVacatesOnSale: false,
-        ), [135, 105, 55], ['prop-investment-apt.jpg', 'prop-interior-suite.jpg']);
+        ), [135, 105, 55], ['prop-investment-apt.jpg', 'prop-interior-suite.jpg'], ['29.0663500', '31.1059000']);
         $this->publishListing($manager, $prop7, new SaveListingData(
             OfferType::Sale,
             '2050000.00',
@@ -385,10 +385,18 @@ class DemoBrokerageSeeder extends Seeder
     /**
      * @param  array{0: int, 1: int, 2: int}  $rgb
      * @param  list<string>  $editorialFiles
+     * @param  ?array{0: string, 1: string}  $coords
      */
-    private function createApprovedProperty(User $manager, CreatePropertyData $data, array $rgb, array $editorialFiles = []): Property
+    private function createApprovedProperty(User $manager, CreatePropertyData $data, array $rgb, array $editorialFiles = [], ?array $coords = null): Property
     {
         $property = app(CreatePropertyAction::class)->execute($data, $manager);
+        if ($coords !== null) {
+            $property->update([
+                'latitude' => $coords[0],
+                'longitude' => $coords[1],
+            ]);
+            $property = $property->refresh();
+        }
         $property = app(ReviewPropertyAction::class)->execute($property, new ReviewPropertyData(ReviewStatus::Approved), $manager);
 
         $attached = false;

@@ -8,6 +8,7 @@ use App\Domains\Properties\Models\InstallmentPlan;
 use App\Domains\Properties\Models\Listing;
 use App\Domains\Properties\Models\Location;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Cache;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -70,64 +71,84 @@ class HomePage extends Component
             ->limit(4)
             ->get();
 
-        $locations = Location::query()
-            ->where('is_active', true)
-            ->orderBy('name_ar')
-            ->pluck('name_ar', 'id')
-            ->all();
+        $buildSummary = static function (): array {
+            $locations = Location::query()
+                ->where('is_active', true)
+                ->orderBy('name_ar')
+                ->pluck('name_ar', 'id')
+                ->all();
 
-        $allPublicListings = Listing::query()
-            ->publiclyVisible()
-            ->with('property:id,location_id')
-            ->get(['id', 'property_id', 'offer_type', 'asking_price']);
+            $allPublicListings = Listing::query()
+                ->publiclyVisible()
+                ->with('property:id,location_id')
+                ->get(['id', 'property_id', 'offer_type', 'asking_price']);
 
-        $publishedCount = $allPublicListings->count();
-        $coveredLocationsCount = count($locations);
-        $installmentPlansCount = InstallmentPlan::query()
-            ->where('is_active', true)
-            ->whereHas('listing', static fn ($q) => $q->publiclyVisible())
-            ->count();
+            $publishedCount = $allPublicListings->count();
+            $coveredLocationsCount = count($locations);
+            $installmentPlansCount = InstallmentPlan::query()
+                ->where('is_active', true)
+                ->whereHas('listing', static fn ($q) => $q->publiclyVisible())
+                ->count();
 
-        $districtAssets = [
-            'new-beni-suef' => 'images/editorial/prop-newbs-compound.jpg',
-            'hay-el-zohour' => 'images/editorial/prop-zohour-apt.jpg',
-            'corniche' => 'images/editorial/prop-corniche-furnished.jpg',
-            'moqbel' => 'images/editorial/prop-moqbel-shop.jpg',
-        ];
+            $districtAssets = [
+                'new-beni-suef' => 'images/editorial/prop-newbs-compound.jpg',
+                'hay-el-zohour' => 'images/editorial/prop-zohour-apt.jpg',
+                'corniche' => 'images/editorial/prop-corniche-furnished.jpg',
+                'moqbel' => 'images/editorial/prop-moqbel-shop.jpg',
+            ];
 
-        $spotlightLocations = Location::query()
-            ->where('is_active', true)
-            ->whereIn('slug', array_keys($districtAssets))
-            ->get();
-
-        if ($spotlightLocations->count() < 4) {
             $spotlightLocations = Location::query()
                 ->where('is_active', true)
-                ->orderBy('id')
-                ->limit(4)
+                ->whereIn('slug', array_keys($districtAssets))
                 ->get();
-        } else {
-            $order = array_flip(array_keys($districtAssets));
-            $spotlightLocations = $spotlightLocations->sortBy(static fn (Location $loc): int => $order[$loc->slug] ?? 99)->values();
-        }
 
-        $groupedListings = $allPublicListings->groupBy(static fn (Listing $listing): int => (int) $listing->property->location_id);
+            if ($spotlightLocations->count() < 4) {
+                $spotlightLocations = Location::query()
+                    ->where('is_active', true)
+                    ->orderBy('id')
+                    ->limit(4)
+                    ->get();
+            } else {
+                $order = array_flip(array_keys($districtAssets));
+                $spotlightLocations = $spotlightLocations->sortBy(static fn (Location $loc): int => $order[$loc->slug] ?? 99)->values();
+            }
 
-        $spotlightDistricts = [];
-        foreach ($spotlightLocations as $loc) {
-            $locListings = $groupedListings->get($loc->getKey(), collect());
-            $minPrice = $locListings->min(static fn (Listing $listing): float => (float) $listing->asking_price);
+            $groupedListings = $allPublicListings->groupBy(static fn (Listing $listing): int => (int) $listing->property->location_id);
 
-            $spotlightDistricts[] = [
-                'id' => (int) $loc->getKey(),
-                'slug' => $loc->slug,
-                'name_ar' => $loc->name_ar,
-                'count' => $locListings->count(),
-                'min_price' => is_numeric($minPrice) ? (float) $minPrice : null,
-                'image' => asset($districtAssets[$loc->slug] ?? 'images/editorial/prop-newbs-compound.jpg'),
-                'route' => route('public.sale', ['locationId' => $loc->getKey()]),
+            $spotlightDistricts = [];
+            foreach ($spotlightLocations as $loc) {
+                $locListings = $groupedListings->get($loc->getKey(), collect());
+                $minPrice = $locListings->min(static fn (Listing $listing): float => (float) $listing->asking_price);
+
+                $spotlightDistricts[] = [
+                    'id' => (int) $loc->getKey(),
+                    'slug' => $loc->slug,
+                    'name_ar' => $loc->name_ar,
+                    'count' => $locListings->count(),
+                    'min_price' => is_numeric($minPrice) ? (float) $minPrice : null,
+                    'image' => asset($districtAssets[$loc->slug] ?? 'images/editorial/prop-newbs-compound.jpg'),
+                    'route' => route('public.sale', ['locationId' => $loc->getKey()]),
+                ];
+            }
+
+            return [
+                'locations' => $locations,
+                'publishedCount' => $publishedCount,
+                'coveredLocationsCount' => $coveredLocationsCount,
+                'installmentPlansCount' => $installmentPlansCount,
+                'spotlightDistricts' => $spotlightDistricts,
             ];
-        }
+        };
+
+        $summary = app()->runningUnitTests()
+            ? $buildSummary()
+            : Cache::remember('public:home:summary:v1', 60, $buildSummary);
+
+        $locations = $summary['locations'];
+        $publishedCount = $summary['publishedCount'];
+        $coveredLocationsCount = $summary['coveredLocationsCount'];
+        $installmentPlansCount = $summary['installmentPlansCount'];
+        $spotlightDistricts = $summary['spotlightDistricts'];
 
         /** @var ?Listing $featuredHeroListing */
         $featuredHeroListing = $saleListings->first()

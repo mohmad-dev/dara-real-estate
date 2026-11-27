@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +13,7 @@ import '../../core/widgets/installment_calculator_card.dart';
 import '../../core/widgets/listing_card.dart';
 import '../../data/models/listing_models.dart';
 import '../../state/app_providers.dart';
+import '../map/map_explore_screen.dart';
 
 class ListingDetailScreen extends ConsumerStatefulWidget {
   const ListingDetailScreen({
@@ -333,9 +335,12 @@ class _ListingDetailScreenState extends ConsumerState<ListingDetailScreen> {
             ),
             actions: [
               IconButton(
-                onPressed: () => ref
-                    .read(savedListingsProvider.notifier)
-                    .toggleFavorite(property.code),
+                onPressed: () {
+                  HapticFeedback.selectionClick();
+                  ref
+                      .read(savedListingsProvider.notifier)
+                      .toggleFavorite(property.code);
+                },
                 icon: Icon(
                   isFav
                       ? Icons.favorite_rounded
@@ -617,6 +622,55 @@ class _ListingDetailScreenState extends ConsumerState<ListingDetailScreen> {
                                     '${formatEgpString(listing.cashPrice)} ${AppStrings.egp}',
                               ),
                           ],
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 18),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            AppStrings.propertyMapTitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        TextButton.icon(
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            visualDensity: VisualDensity.compact,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          onPressed: () {
+                            HapticFeedback.selectionClick();
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) =>
+                                    MapExploreScreen(focusCode: property.code),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.open_in_new_rounded, size: 15),
+                          label: const Text(AppStrings.openFullMapCta),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: SizedBox(
+                        height: 220,
+                        child: MapExploreScreen(
+                          focusCode: property.code,
+                          mini: true,
                         ),
                       ),
                     ),

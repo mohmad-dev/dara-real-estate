@@ -6,6 +6,7 @@ import '../features/catalog/catalog_screen.dart';
 import '../features/favorites/favorites_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/listings/listing_detail_screen.dart';
+import '../features/map/map_explore_screen.dart';
 import '../features/owners/owner_portal_screen.dart';
 import '../features/staff/staff_hub_screen.dart';
 
@@ -28,16 +29,16 @@ final appRouter = GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: '/catalog',
-              builder: (context, state) => const CatalogScreen(),
+              path: '/map',
+              builder: (context, state) => const MapExploreScreen(),
             ),
           ],
         ),
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: '/favorites',
-              builder: (context, state) => const FavoritesScreen(),
+              path: '/catalog',
+              builder: (context, state) => const CatalogScreen(),
             ),
           ],
         ),
@@ -58,6 +59,10 @@ final appRouter = GoRouter(
           ],
         ),
       ],
+    ),
+    GoRoute(
+      path: '/favorites',
+      builder: (context, state) => const FavoritesScreen(),
     ),
     GoRoute(
       path: '/listings/:code',
@@ -94,14 +99,14 @@ class _AppShellScaffold extends StatelessWidget {
             label: AppStrings.navHome,
           ),
           NavigationDestination(
+            icon: Icon(Icons.view_in_ar_outlined),
+            selectedIcon: Icon(Icons.view_in_ar_rounded),
+            label: AppStrings.navMap,
+          ),
+          NavigationDestination(
             icon: Icon(Icons.apartment_outlined),
             selectedIcon: Icon(Icons.apartment_rounded),
             label: AppStrings.navCatalog,
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.favorite_border_rounded),
-            selectedIcon: Icon(Icons.favorite_rounded),
-            label: AppStrings.navFavorites,
           ),
           NavigationDestination(
             icon: Icon(Icons.add_home_work_outlined),

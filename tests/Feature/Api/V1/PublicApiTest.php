@@ -398,3 +398,30 @@ it('supports public owner property submission with private photos, change reques
 
     $this->getJson('/api/v1/owner-requests/REQ-0000-NOTFOUND')->assertNotFound();
 });
+
+it('normalizes Arabic-Indic digits and single uploaded photo on public owner submission', function (): void {
+    $this->seed([RoleAndPermissionSeeder::class, BeniSuefLocationsSeeder::class]);
+    $location = Location::query()->where('is_active', true)->firstOrFail();
+
+    $submission = $this->post('/api/v1/owner-submissions', [
+        'owner_name' => 'سارة أحمد',
+        'owner_phone' => '٠١٠٠٩٩٨٨٧٧٦',
+        'owner_type' => 'individual',
+        'location_id' => $location->id,
+        'category' => 'apartment',
+        'finishing_status' => 'super_lux',
+        'area_sqm' => '١٥٠',
+        'title_ar' => 'شقة بأرقام عربية 150م',
+        'offer_type' => 'sale',
+        'asking_price' => '١٨٥٠٠٠٠',
+        'owner_consent_granted' => '1',
+        'marketing_consent_granted' => '0',
+        'photos' => UploadedFile::fake()->image('single-photo.jpg', 800, 600),
+    ], ['Accept' => 'application/json'])
+        ->assertCreated();
+
+    $propertyCode = (string) $submission->json('data.property_code');
+    /** @var Property $prop */
+    $prop = Property::query()->where('code', $propertyCode)->firstOrFail();
+    expect($prop->getMedia('pending_owner_photos'))->toHaveCount(1);
+});

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BootstrapController;
+use App\Http\Controllers\Api\V1\MapListingsController;
 use App\Http\Controllers\Api\V1\OwnerPortalController;
 use App\Http\Controllers\Api\V1\PublicInquiryController;
 use App\Http\Controllers\Api\V1\PublicListingController;
@@ -18,6 +19,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('v1')->name('api.v1.')->group(function (): void {
     // Public catalog, bootstrap & lead capture
     Route::get('/bootstrap', BootstrapController::class)->name('bootstrap');
+    Route::get('/map/properties', MapListingsController::class)->name('map.properties');
     Route::get('/listings', [PublicListingController::class, 'index'])->name('listings.index');
     Route::get('/listings/{code}', [PublicListingController::class, 'show'])->name('listings.show');
     Route::post('/listings/{code}/viewings', [PublicListingController::class, 'requestViewing'])->name('listings.viewings.store');

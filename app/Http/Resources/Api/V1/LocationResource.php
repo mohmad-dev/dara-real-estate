@@ -23,6 +23,9 @@ class LocationResource extends JsonResource
             'type_label' => $this->type->label(),
             'name_ar' => $this->name_ar,
             'slug' => $this->slug,
+            'latitude' => $this->latitude !== null ? (float) $this->latitude : null,
+            'longitude' => $this->longitude !== null ? (float) $this->longitude : null,
+            'map_zoom' => $this->map_zoom !== null ? (float) $this->map_zoom : null,
         ];
     }
 }

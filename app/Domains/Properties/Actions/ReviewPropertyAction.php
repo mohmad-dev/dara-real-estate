@@ -32,13 +32,13 @@ final class ReviewPropertyAction
             }
 
             $now = now();
-            $intervalDays = (int) config('brokerage.verification_interval_days', 30);
+            $intervalHours = (int) config('brokerage.verification_interval_hours', 24);
 
             $locked->review_status = $data->status;
             $locked->rejection_reason = $data->status === ReviewStatus::Rejected ? $data->rejectionReason : null;
 
             if ($data->status === ReviewStatus::Approved && $locked->last_verified_at === null) {
-                $nextDue = $now->copy()->addDays($intervalDays);
+                $nextDue = $now->copy()->addHours($intervalHours);
                 $locked->last_verified_at = $now;
                 $locked->verification_due_at = $nextDue;
                 $locked->verified_by_user_id = $actor->getKey();

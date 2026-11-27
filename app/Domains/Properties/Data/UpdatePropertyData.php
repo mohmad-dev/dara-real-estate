@@ -37,5 +37,7 @@ final readonly class UpdatePropertyData
         public ?string $currentMonthlyRent = null,
         public ?bool $tenantVacatesOnSale = null,
         public ?string $leaseTermsSummary = null,
+        public ?string $latitude = null,
+        public ?string $longitude = null,
     ) {}
 }

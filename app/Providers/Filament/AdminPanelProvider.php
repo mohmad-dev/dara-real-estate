@@ -31,10 +31,14 @@ class AdminPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->login()
             ->brandName(fn (): string => __('navigation.brand_name'))
+            ->brandLogo(asset('images/brand/dara-mark.png'))
+            ->darkModeBrandLogo(asset('images/brand/dara-mark-light.png'))
+            ->brandLogoHeight('2.75rem')
+            ->favicon(asset('favicon.png'))
             ->font('IBM Plex Sans Arabic')
             ->databaseNotifications()
             ->colors([
-                'primary' => Color::Emerald,
+                'primary' => Color::hex('#142E26'),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

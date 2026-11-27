@@ -14,13 +14,15 @@ services:
         environment:
             WWWUSER: '${WWWUSER:-1000}'
             LARAVEL_SAIL: 1
-            PHP_CLI_SERVER_WORKERS: 4
+            PHP_CLI_SERVER_WORKERS: 8
             XDEBUG_MODE: '${SAIL_XDEBUG_MODE:-off}'
             XDEBUG_CONFIG: '${SAIL_XDEBUG_CONFIG:-client_host=host.docker.internal}'
             IGNITION_LOCAL_SITES_PATH: '${PWD}'
         volumes:
             - '.:/var/www/html'
             - './docker/php/opcache-dev.ini:/etc/php/8.4/cli/conf.d/99-opcache-dev.ini:ro'
+            - './docker/php/disable-xdebug.ini:/etc/php/8.4/cli/conf.d/20-xdebug.ini:ro'
+            - './docker/php/disable-xdebug.ini:/etc/php/8.4/cli/conf.d/20-pcov.ini:ro'
         networks:
             - sail
         depends_on:

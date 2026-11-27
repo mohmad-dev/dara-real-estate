@@ -44,6 +44,8 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
  * @property FinishingStatus $finishing_status
  * @property ?string $address_details_ar
  * @property ?string $address_normalized
+ * @property ?string $latitude
+ * @property ?string $longitude
  * @property string $title_ar
  * @property ?string $description_ar
  * @property array<string, mixed> $features
@@ -94,6 +96,8 @@ class Property extends Model implements HasMedia
         'finishing_status',
         'address_details_ar',
         'address_normalized',
+        'latitude',
+        'longitude',
         'title_ar',
         'description_ar',
         'features',
@@ -124,6 +128,8 @@ class Property extends Model implements HasMedia
             'source_type' => PropertySourceType::class,
             'category' => PropertyCategory::class,
             'area_sqm' => 'decimal:2',
+            'latitude' => 'decimal:7',
+            'longitude' => 'decimal:7',
             'rooms_count' => 'integer',
             'bathrooms_count' => 'integer',
             'floor_number' => 'integer',

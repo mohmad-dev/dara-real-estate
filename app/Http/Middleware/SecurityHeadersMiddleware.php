@@ -52,11 +52,13 @@ class SecurityHeadersMiddleware
             "frame-ancestors 'self'",
             "form-action 'self'",
             "object-src 'none'",
-            "img-src 'self' data: blob:",
-            "font-src 'self' data: https://fonts.gstatic.com",
+            "img-src 'self' data: blob: https://tiles.openfreemap.org https://demotiles.maplibre.org https://server.arcgisonline.com",
+            "font-src 'self' data: https://fonts.gstatic.com https://tiles.openfreemap.org",
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com{$viteHttp}",
             "script-src 'self' 'unsafe-inline' 'unsafe-eval'{$viteHttp}{$analyticsOrigin}",
-            "connect-src 'self'{$viteHttp}{$viteWs}{$analyticsOrigin}",
+            "connect-src 'self' https://tiles.openfreemap.org https://demotiles.maplibre.org https://server.arcgisonline.com https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com{$viteHttp}{$viteWs}{$analyticsOrigin}",
+            "worker-src 'self' blob:",
+            "child-src 'self' blob:",
         ];
 
         return implode('; ', $directives);

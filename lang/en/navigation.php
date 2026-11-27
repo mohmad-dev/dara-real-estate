@@ -1,7 +1,8 @@
 <?php
 
 return [
-    'brand_name' => 'Real Estate Brokerage Platform',
+    'brand_name' => 'Dara',
+    'tagline' => 'Your Property, Closer to You',
     'groups' => [
         'administration' => 'Administration',
         'inventory' => 'Inventory',

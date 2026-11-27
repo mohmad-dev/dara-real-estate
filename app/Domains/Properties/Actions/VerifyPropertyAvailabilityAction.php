@@ -27,7 +27,7 @@ final class VerifyPropertyAvailabilityAction
             }
 
             $now = now();
-            $nextDue = $now->copy()->addDays((int) config('brokerage.verification_interval_days', 30));
+            $nextDue = $now->copy()->addHours((int) config('brokerage.verification_interval_hours', 24));
             $previous = $locked->availability_status;
 
             $locked->forceFill([
