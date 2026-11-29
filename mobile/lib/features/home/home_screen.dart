@@ -41,7 +41,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     if (_onboardingChecked || !mounted) return;
     _onboardingChecked = true;
     final prefs = ref.read(sharedPreferencesProvider);
-    if (prefs.getBool('dara_onboarding_v1_done') == true) return;
+    if (prefs.getBool('dara_matcher_v2_done') == true) return;
     final locs = ref.read(bootstrapProvider).asData?.value.locations ?? const [];
     await showConciergeOnboardingSheet(context, ref, locations: locs);
   }
@@ -224,6 +224,32 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           child: const Text(AppStrings.searchButton),
                         ),
                       ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppTokens.brass,
+                      foregroundColor: AppTokens.obsidian,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    onPressed: () {
+                      HapticFeedback.selectionClick();
+                      final locs =
+                          bootstrapAsync.asData?.value.locations ?? const [];
+                      showConciergeOnboardingSheet(
+                        context,
+                        ref,
+                        locations: locs,
+                      );
+                    },
+                    icon: const Icon(Icons.auto_awesome_rounded, size: 18),
+                    label: const Text(
+                      'ساعدني أختار الأنسب في ٣ خطوات',
+                      style: TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
 

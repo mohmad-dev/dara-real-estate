@@ -25,11 +25,19 @@
                         {{ __('public.home.hero_subtitle') }}
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button
+                            type="button"
+                            @click="$dispatch('open-dara-matcher')"
+                            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#BD9151] px-6 py-3 button-md font-bold text-[#0E1111] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-95 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E1111]"
+                        >
+                            <x-public.icon name="shield-check" class="h-5 w-5" />
+                            <span>{{ __('public.matcher.trigger_button') }}</span>
+                        </button>
                         <a
                             href="{{ route('public.sale') }}"
                             wire:navigate.hover
-                            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#142E26] px-7 py-3 button-md text-white transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#0D201A] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E1111]"
+                            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#142E26] px-6 py-3 button-md text-white transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#0D201A] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E1111]"
                         >
                             <span>{{ __('public.home.hero_primary_cta') }}</span>
                             <x-public.icon name="arrow-left" class="h-4 w-4" />
@@ -144,78 +152,27 @@
     </section>
 
     <div class="mx-auto max-w-7xl space-y-20 px-4 py-16 sm:px-6 sm:py-24">
-        {{-- 2-Step Guided Concierge (Zero-Confusion Entry) --}}
-        <section
-            x-data="{
-                step: 1,
-                intent: 'buy',
-                locationId: '',
-                payment: 'cash',
-                goCatalog() {
-                    let base = this.intent === 'rent'
-                        ? '{{ route('public.rent') }}'
-                        : (this.payment === 'installment' ? '{{ route('public.installment') }}' : '{{ route('public.sale') }}');
-                    if (this.locationId) {
-                        base += (base.includes('?') ? '&' : '?') + 'locationId=' + encodeURIComponent(this.locationId);
-                    }
-                    window.location.href = base;
-                }
-            }"
-            class="rounded-3xl border border-[#E5DEC9] bg-white p-6 sm:p-8 shadow-sm space-y-5"
-        >
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                    <p class="caption-3 text-[#9B7338]">{{ __('public.concierge.eyebrow') }}</p>
-                    <h2 class="heading-5 text-[#0E1111]" x-text="step === 1 ? '{{ __('public.concierge.title') }}' : '{{ __('public.concierge.step_2_title') }}'"></h2>
-                </div>
+        {{-- Compact Smart Matcher Trigger Banner --}}
+        <section class="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#BD9151]/40 bg-white px-6 py-5 shadow-sm">
+            <div class="space-y-1">
+                <p class="caption-3 text-[#9B7338]">{{ __('public.matcher.eyebrow') }}</p>
+                <h2 class="title-2 font-semibold text-[#0E1111]">{{ __('public.matcher.banner_title') }}</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
                 <button
                     type="button"
-                    x-show="step === 2"
-                    x-cloak
-                    @click="step = 1"
-                    class="inline-flex min-h-10 items-center rounded-xl border border-[#E5DEC9] px-3.5 py-1.5 caption-2 font-semibold text-[#142E26] hover:bg-[#FAF6EE]"
+                    @click="$dispatch('open-dara-matcher')"
+                    class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#142E26] px-5 py-2.5 button-sm text-white hover:bg-[#0D201A] transition"
                 >
-                    {{ __('public.concierge.back') }}
+                    <span>{{ __('public.matcher.trigger_button') }}</span>
+                    <x-public.icon name="arrow-left" class="h-4 w-4" />
                 </button>
-            </div>
-
-            <div x-show="step === 1" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <button type="button" @click="intent = 'buy'; step = 2" class="group flex flex-col items-start gap-1.5 rounded-2xl border border-[#E5DEC9] bg-[#FAF6EE] p-4 text-start transition hover:border-[#142E26] hover:bg-white">
-                    <span class="title-3 font-semibold text-[#142E26]">{{ __('public.concierge.step_1_buy') }}</span>
-                    <span class="caption-3 text-stone-600">{{ __('public.concierge.step_1_buy_sub') }}</span>
-                </button>
-                <button type="button" @click="intent = 'rent'; payment = 'cash'; step = 2" class="group flex flex-col items-start gap-1.5 rounded-2xl border border-[#E5DEC9] bg-[#FAF6EE] p-4 text-start transition hover:border-[#142E26] hover:bg-white">
-                    <span class="title-3 font-semibold text-[#142E26]">{{ __('public.concierge.step_1_rent') }}</span>
-                    <span class="caption-3 text-stone-600">{{ __('public.concierge.step_1_rent_sub') }}</span>
-                </button>
-                <a href="{{ route('owners.portal') }}" class="group flex flex-col items-start gap-1.5 rounded-2xl border border-[#E5DEC9] bg-[#FAF6EE] p-4 text-start transition hover:border-[#BD9151] hover:bg-white">
-                    <span class="title-3 font-semibold text-[#142E26]">{{ __('public.concierge.step_1_sell') }}</span>
-                    <span class="caption-3 text-stone-600">{{ __('public.concierge.step_1_sell_sub') }}</span>
+                <a
+                    href="{{ route('public.map') }}"
+                    class="inline-flex min-h-11 items-center rounded-xl border border-[#E5DEC9] bg-[#FAF6EE] px-4 py-2.5 button-sm text-[#142E26] hover:border-[#BD9151] transition"
+                >
+                    {{ __('public.nav.map') }}
                 </a>
-                <a href="{{ route('public.map') }}" class="group flex flex-col items-start gap-1.5 rounded-2xl border border-[#BD9151]/60 bg-[#142E26] p-4 text-start text-white transition hover:bg-[#0D201A]">
-                    <span class="title-3 font-semibold text-[#BD9151]">{{ __('public.concierge.step_1_map') }}</span>
-                    <span class="caption-3 text-stone-200">{{ __('public.concierge.step_1_map_sub') }}</span>
-                </a>
-            </div>
-
-            <div x-show="step === 2" x-cloak class="flex flex-wrap items-center justify-between gap-4 border-t border-[#E5DEC9] pt-4">
-                <div class="flex flex-wrap items-center gap-2">
-                    <select x-model="locationId" class="min-h-11 rounded-xl border border-[#E5DEC9] bg-[#FAF6EE] px-4 py-2 text-sm text-[#0E1111]">
-                        <option value="">{{ __('public.concierge.all_areas') }}</option>
-                        @foreach ($locations as $id => $name)
-                            <option value="{{ $id }}">{{ $name }}</option>
-                        @endforeach
-                    </select>
-                    <template x-if="intent === 'buy'">
-                        <div class="inline-flex rounded-xl border border-[#E5DEC9] bg-[#FAF6EE] p-1">
-                            <button type="button" @click="payment = 'cash'" :class="payment === 'cash' ? 'bg-[#142E26] text-white' : 'text-stone-700'" class="rounded-lg px-3 py-1.5 text-xs font-semibold transition">{{ __('public.concierge.cash_mode') }}</button>
-                            <button type="button" @click="payment = 'installment'" :class="payment === 'installment' ? 'bg-[#BD9151] text-[#0E1111]' : 'text-stone-700'" class="rounded-lg px-3 py-1.5 text-xs font-semibold transition">{{ __('public.concierge.installment_mode') }}</button>
-                        </div>
-                    </template>
-                </div>
-                <button type="button" @click="goCatalog()" class="inline-flex min-h-11 items-center rounded-xl bg-[#142E26] px-6 py-2.5 button-sm text-white hover:bg-[#0D201A] transition">
-                    {{ __('public.concierge.show_results') }}
-                </button>
             </div>
         </section>
 

@@ -23,6 +23,7 @@ use App\Filament\Resources\Properties\Pages\CreateProperty;
 use App\Filament\Resources\Properties\Pages\EditProperty;
 use App\Filament\Resources\Properties\Pages\ListProperties;
 use App\Filament\Resources\Properties\RelationManagers\ListingsRelationManager;
+use App\Filament\Resources\Properties\RelationManagers\MediaRelationManager;
 use App\Filament\Resources\Properties\RelationManagers\VerificationsRelationManager;
 use App\Models\User;
 use BackedEnum;
@@ -46,6 +47,7 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Cache;
 use UnitEnum;
 
 class PropertyResource extends Resource
@@ -69,6 +71,29 @@ class PropertyResource extends Resource
     public static function getPluralModelLabel(): string
     {
         return __('properties.properties.plural');
+    }
+
+    public static function getNavigationBadge(): ?string
+    {
+        $actor = Filament::auth()->user();
+        if (! $actor instanceof User) {
+            return null;
+        }
+
+        $count = app()->runningUnitTests()
+            ? Property::query()->visibleTo($actor)->where('review_status', ReviewStatus::Pending->value)->count()
+            : Cache::remember(
+                'filament:badge:pending_properties:'.$actor->getKey(),
+                60,
+                static fn (): int => Property::query()->visibleTo($actor)->where('review_status', ReviewStatus::Pending->value)->count(),
+            );
+
+        return $count > 0 ? (string) $count : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'warning';
     }
 
     /**
@@ -351,6 +376,7 @@ class PropertyResource extends Resource
     public static function getRelations(): array
     {
         return [
+            MediaRelationManager::class,
             ListingsRelationManager::class,
             VerificationsRelationManager::class,
         ];

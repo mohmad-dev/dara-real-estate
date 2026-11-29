@@ -81,7 +81,7 @@
     @scroll.window="scrolled = window.scrollY > 40"
     x-on:livewire:navigated.window="scrolled = window.scrollY > 40; mobileNavOpen = false"
     @keydown.escape.window="mobileNavOpen = false"
-    class="min-h-screen bg-[#FAF6EE] text-[#0E1111] antialiased flex flex-col selection:bg-[#142E26] selection:text-white"
+    class="min-h-screen overflow-x-clip bg-[#FAF6EE] text-[#0E1111] antialiased flex flex-col selection:bg-[#142E26] selection:text-white"
 >
     <a
         href="#main-content"
@@ -355,6 +355,8 @@
             </div>
         </div>
     </footer>
+
+    <livewire:public.property-matcher-modal />
 
     @livewireScripts
 </body>

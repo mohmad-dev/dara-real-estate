@@ -29,6 +29,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 use UnitEnum;
 
 class InquiryResource extends Resource
@@ -52,6 +53,35 @@ class InquiryResource extends Resource
     public static function getPluralModelLabel(): string
     {
         return __('customers.inquiries.plural');
+    }
+
+    public static function getNavigationBadge(): ?string
+    {
+        $actor = Filament::auth()->user();
+        if (! $actor instanceof User) {
+            return null;
+        }
+
+        $openStatuses = [
+            InquiryStatus::New->value,
+            InquiryStatus::Assigned->value,
+            InquiryStatus::Contacted->value,
+        ];
+
+        $count = app()->runningUnitTests()
+            ? Inquiry::query()->visibleTo($actor)->whereIn('status', $openStatuses)->count()
+            : Cache::remember(
+                'filament:badge:open_inquiries:'.$actor->getKey(),
+                60,
+                static fn (): int => Inquiry::query()->visibleTo($actor)->whereIn('status', $openStatuses)->count(),
+            );
+
+        return $count > 0 ? (string) $count : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'danger';
     }
 
     public static function canEdit(Model $record): bool

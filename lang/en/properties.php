@@ -134,6 +134,33 @@ return [
             'next_due_at' => 'Next due at',
         ],
     ],
+    'media' => [
+        'plural' => 'Photos & Documents',
+        'collections' => [
+            'public_photos' => 'Public Photos',
+            'pending_owner_photos' => 'Pending Owner Photos',
+            'agreement_documents' => 'Private Agreements & Docs',
+        ],
+        'fields' => [
+            'preview' => 'Preview',
+            'file_name' => 'File name',
+            'collection' => 'Collection',
+            'size' => 'Size',
+            'created_at' => 'Uploaded at',
+            'files' => 'Select photos or documents',
+        ],
+        'actions' => [
+            'upload' => 'Upload Photos / Docs',
+            'approve_photo' => 'Approve & Publish',
+            'download_private' => 'View / Download',
+            'delete' => 'Delete',
+        ],
+        'messages' => [
+            'uploaded' => 'Files uploaded successfully.',
+            'approved' => 'Photo approved and published.',
+            'deleted' => 'Media deleted successfully.',
+        ],
+    ],
     'enums' => [
         'location_type' => [
             'governorate' => 'Governorate',

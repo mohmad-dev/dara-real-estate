@@ -40,10 +40,7 @@ class PublicOwnerController extends Controller
         $validated = $request->validated();
         $offerTypeEnum = OfferType::from((string) $validated['offer_type']);
 
-        $rawPhotos = $request->file('photos', []);
-        $photos = is_array($rawPhotos)
-            ? array_values($rawPhotos)
-            : [$rawPhotos];
+        $photos = $request->normalizedPhotos();
 
         try {
             $ownerRequest = $action->execute(new SubmitPublicOwnerPropertyData(

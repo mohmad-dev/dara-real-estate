@@ -10,7 +10,8 @@ class AppConfig {
 
   static String get apiBaseUrl {
     if (_envBaseUrl.isNotEmpty) {
-      return _envBaseUrl.replaceAll(RegExp(r'/+$'), '');
+      final cleaned = _envBaseUrl.replaceAll(RegExp(r'/+$'), '');
+      return cleaned.endsWith('/api/v1') ? cleaned : '$cleaned/api/v1';
     }
 
     if (kIsWeb) {

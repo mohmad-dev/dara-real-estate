@@ -200,7 +200,7 @@ class PublicRepository {
         'is_negotiable': isNegotiable ? '1' : '0',
         'owner_consent_granted': ownerConsentGranted ? '1' : '0',
         'marketing_consent_granted': marketingConsentGranted ? '1' : '0',
-        if (photoFiles.isNotEmpty) 'photos[]': photoFiles,
+        if (photoFiles.isNotEmpty) 'photos': photoFiles,
       },
       ListFormat.multiCompatible,
     );
@@ -323,4 +323,72 @@ class PublicRepository {
       await _client.tokenStore.deleteOwnerToken();
     }
   }
+
+  Future<MatchListingsResponse> matchListings({
+    required String goal,
+    int? maxBudget,
+    int? locationId,
+    int limit = 3,
+  }) async {
+    final json = await _client.getMap(
+      '/listings/match',
+      queryParameters: {
+        'goal': goal,
+        'max_budget': ?maxBudget,
+        'location_id': ?locationId,
+        'limit': limit,
+      },
+    );
+
+    final rawList = (json['data'] as List<dynamic>? ?? const []);
+    final meta = (json['meta'] as Map<String, dynamic>? ?? const {});
+
+    return MatchListingsResponse(
+      items: rawList
+          .whereType<Map<String, dynamic>>()
+          .map(MatchedListingItem.fromJson)
+          .toList(),
+      hasExactMatch: meta['has_exact_match'] == true,
+      whatsappUrl: (meta['whatsapp_url'] ?? '').toString(),
+    );
+  }
+}
+
+class MatchedListingItem {
+  const MatchedListingItem({
+    required this.matchPercent,
+    required this.isExact,
+    required this.reasons,
+    required this.listing,
+  });
+
+  factory MatchedListingItem.fromJson(Map<String, dynamic> json) {
+    return MatchedListingItem(
+      matchPercent: (json['match_percent'] as num?)?.toInt() ?? 75,
+      isExact: json['is_exact'] == true,
+      reasons: (json['reasons'] as List<dynamic>? ?? const [])
+          .map((e) => e.toString())
+          .toList(),
+      listing: ListingSummary.fromJson(
+        (json['listing'] as Map<String, dynamic>? ?? const {}),
+      ),
+    );
+  }
+
+  final int matchPercent;
+  final bool isExact;
+  final List<String> reasons;
+  final ListingSummary listing;
+}
+
+class MatchListingsResponse {
+  const MatchListingsResponse({
+    required this.items,
+    required this.hasExactMatch,
+    required this.whatsappUrl,
+  });
+
+  final List<MatchedListingItem> items;
+  final bool hasExactMatch;
+  final String whatsappUrl;
 }

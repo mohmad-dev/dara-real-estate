@@ -48,6 +48,36 @@ class SubmitOwnerPropertyApiRequest extends FormRequest
     }
 
     /**
+     * @return list<UploadedFile>
+     */
+    public function normalizedPhotos(): array
+    {
+        $raw = $this->file('photos');
+        if ($raw === null) {
+            return [];
+        }
+
+        $flattened = [];
+        $walker = static function (mixed $item) use (&$walker, &$flattened): void {
+            if ($item instanceof UploadedFile) {
+                $flattened[] = $item;
+
+                return;
+            }
+
+            if (is_array($item)) {
+                foreach ($item as $child) {
+                    $walker($child);
+                }
+            }
+        };
+
+        $walker($raw);
+
+        return $flattened;
+    }
+
+    /**
      * @return array<string, mixed>
      */
     public function validationData(): array
@@ -55,9 +85,9 @@ class SubmitOwnerPropertyApiRequest extends FormRequest
         /** @var array<string, mixed> $data */
         $data = parent::validationData();
 
-        $photos = $this->file('photos');
-        if ($photos instanceof UploadedFile) {
-            $data['photos'] = [$photos];
+        $photos = $this->normalizedPhotos();
+        if ($photos !== []) {
+            $data['photos'] = $photos;
         }
 
         return $data;
@@ -94,7 +124,7 @@ class SubmitOwnerPropertyApiRequest extends FormRequest
             'owner_consent_granted' => ['accepted'],
             'marketing_consent_granted' => ['boolean'],
             'photos' => ['nullable', 'array', 'max:6'],
-            'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'photos.*' => ['file', 'mimes:jpg,jpeg,png,webp,heic,heif,avif,jfif,gif,bmp', 'max:10240'],
         ];
     }
 }

@@ -126,8 +126,8 @@ class HomePage extends Component
                     'name_ar' => $loc->name_ar,
                     'count' => $locListings->count(),
                     'min_price' => is_numeric($minPrice) ? (float) $minPrice : null,
-                    'image' => asset($districtAssets[$loc->slug] ?? 'images/editorial/prop-newbs-compound.jpg'),
-                    'route' => route('public.sale', ['locationId' => $loc->getKey()]),
+                    'image' => '/'.ltrim($districtAssets[$loc->slug] ?? 'images/editorial/prop-newbs-compound.jpg', '/'),
+                    'route' => route('public.sale', ['locationId' => $loc->getKey()], false),
                 ];
             }
 
@@ -142,7 +142,7 @@ class HomePage extends Component
 
         $summary = app()->runningUnitTests()
             ? $buildSummary()
-            : Cache::remember('public:home:summary:v1', 60, $buildSummary);
+            : Cache::remember('public:home:summary:v2', 60, $buildSummary);
 
         $locations = $summary['locations'];
         $publishedCount = $summary['publishedCount'];

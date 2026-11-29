@@ -22,6 +22,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 use UnitEnum;
 
 class OwnerRequestResource extends Resource
@@ -45,6 +46,29 @@ class OwnerRequestResource extends Resource
     public static function getPluralModelLabel(): string
     {
         return __('owners.owner_requests.plural');
+    }
+
+    public static function getNavigationBadge(): ?string
+    {
+        $actor = Filament::auth()->user();
+        if (! $actor instanceof User) {
+            return null;
+        }
+
+        $count = app()->runningUnitTests()
+            ? OwnerRequest::query()->visibleTo($actor)->where('status', OwnerRequestStatus::Pending->value)->count()
+            : Cache::remember(
+                'filament:badge:pending_owner_requests:'.$actor->getKey(),
+                60,
+                static fn (): int => OwnerRequest::query()->visibleTo($actor)->where('status', OwnerRequestStatus::Pending->value)->count(),
+            );
+
+        return $count > 0 ? (string) $count : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'warning';
     }
 
     public static function canCreate(): bool

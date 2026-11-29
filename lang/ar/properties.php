@@ -134,6 +134,33 @@ return [
             'next_due_at' => 'الموعد القادم',
         ],
     ],
+    'media' => [
+        'plural' => 'الصور والمستندات',
+        'collections' => [
+            'public_photos' => 'صور منشورة للعامة',
+            'pending_owner_photos' => 'صور بانتظار الاعتماد',
+            'agreement_documents' => 'مستندات وعقود خاصة',
+        ],
+        'fields' => [
+            'preview' => 'المعاينة',
+            'file_name' => 'اسم الملف',
+            'collection' => 'التصنيف',
+            'size' => 'الحجم',
+            'created_at' => 'تاريخ الرفع',
+            'files' => 'اختر الصور أو المستندات',
+        ],
+        'actions' => [
+            'upload' => 'رفع صور / مستندات',
+            'approve_photo' => 'اعتماد ونشر الصورة',
+            'download_private' => 'عرض / تنزيل',
+            'delete' => 'حذف',
+        ],
+        'messages' => [
+            'uploaded' => 'تم رفع الملفات بنجاح.',
+            'approved' => 'تم اعتماد الصورة ونشرها للعامة.',
+            'deleted' => 'تم حذف الملف بنجاح.',
+        ],
+    ],
     'enums' => [
         'location_type' => [
             'governorate' => 'محافظة',

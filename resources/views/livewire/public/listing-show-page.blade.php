@@ -189,7 +189,7 @@
 
     <div class="grid gap-8 lg:grid-cols-12">
         {{-- Specs, Tenancy Disclosure, Installments & Simulator --}}
-        <div class="space-y-6 lg:col-span-7">
+        <div class="min-w-0 space-y-6 lg:col-span-7">
             @if ($isRentedDisclosed)
                 <section class="rounded-3xl border border-[#A67C46]/50 bg-[#EFECE5] p-6 space-y-4">
                     <h2 class="heading-6 text-[#0E1111]">{{ __('public.detail.tenancy_disclosure_title') }}</h2>
@@ -329,7 +329,7 @@
         </div>
 
         {{-- Viewing Request Form (Disabled cleanly while Reserved) --}}
-        <div id="viewing-form" class="lg:col-span-5">
+        <div id="viewing-form" class="min-w-0 lg:col-span-5">
             <section class="sticky top-24 rounded-3xl border border-[#E4DFD5] bg-white p-6 space-y-5">
                 <h2 class="heading-6 text-[#0E1111]">{{ __('public.detail.viewing_form_title') }}</h2>
 
